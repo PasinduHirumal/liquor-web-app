@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -21,9 +21,10 @@ import PhoneAndroidIcon from "@mui/icons-material/PhoneAndroid";
 import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { FaWhatsapp } from "react-icons/fa";
-import SearchModal from "../common/SearchModal";
 import { navigateToWhatsApp } from "../utils/whatsapp";
 import logo from "../assets/logo.png"
+
+const SearchModal = lazy(() => import("../common/SearchModal"));
 
 const NAV_ITEMS = [
   { label: "Home", to: "/" },
@@ -349,10 +350,14 @@ export default function PublicNavbar() {
         )}
       </AppBar>
 
-      <SearchModal
-        open={searchModalOpen}
-        onClose={() => setSearchModalOpen(false)}
-      />
+      {searchModalOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            open={searchModalOpen}
+            onClose={() => setSearchModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

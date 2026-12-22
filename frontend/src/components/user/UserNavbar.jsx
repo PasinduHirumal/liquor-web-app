@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { lazy, Suspense, useMemo, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -16,8 +16,9 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import SearchIcon from "@mui/icons-material/Search";
 import { FaWhatsapp } from "react-icons/fa";
 import useUserAuthStore from "../../stores/userAuthStore";
-import SearchModal from "../../common/SearchModal";
 import ConfirmLogoutDialog from "../../common/ConfirmLogoutDialog";
+
+const SearchModal = lazy(() => import("../../common/SearchModal"));
 import { navigateToWhatsApp } from "../../utils/whatsapp";
 import logo from "../../assets/logo.png"
 
@@ -246,10 +247,14 @@ export default function UserNavbar() {
         )}
       </AppBar>
 
-      <SearchModal
-        open={searchModalOpen}
-        onClose={() => setSearchModalOpen(false)}
-      />
+      {searchModalOpen && (
+        <Suspense fallback={null}>
+          <SearchModal
+            open={searchModalOpen}
+            onClose={() => setSearchModalOpen(false)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

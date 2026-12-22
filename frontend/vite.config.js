@@ -164,14 +164,24 @@ export default defineConfig({
           ) {
             return 'react-vendor'
           }
+          if (
+            normId.includes('/node_modules/@popperjs/') ||
+            normId.includes('/node_modules/react-transition-group/') ||
+            normId.includes('/node_modules/dom-helpers/') ||
+            normId.includes('/node_modules/prop-types/') ||
+            normId.includes('/node_modules/clsx/') ||
+            normId.includes('/node_modules/classnames/') ||
+            normId.includes('/node_modules/@babel/runtime/')
+          ) {
+            return 'vendor-utils'
+          }
           if (normId.includes('/node_modules/@mui/') || normId.includes('/node_modules/@emotion/')) {
             return 'mui-vendor'
           }
           if (
             normId.includes('/node_modules/bootstrap/') ||
             normId.includes('/node_modules/react-bootstrap/') ||
-            normId.includes('/node_modules/@restart/') ||
-            normId.includes('/node_modules/@popperjs/')
+            normId.includes('/node_modules/@restart/')
           ) {
             return 'bootstrap-vendor'
           }
@@ -180,15 +190,6 @@ export default defineConfig({
           }
           if (normId.includes('/node_modules/react-slick/') || normId.includes('/node_modules/slick-carousel/')) {
             return 'carousel-vendor'
-          }
-          if (normId.includes('/node_modules/@ant-design/')) {
-            return 'antd-icons-css'
-          }
-          if (normId.includes('/node_modules/rc-') || normId.includes('/node_modules/@rc-component/')) {
-            return 'rc-vendor'
-          }
-          if (normId.includes('/node_modules/antd/')) {
-            return 'antd-vendor'
           }
           return undefined
         },
