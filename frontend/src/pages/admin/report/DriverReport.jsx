@@ -3,11 +3,20 @@ import {
     Card, Table, Spin, Alert, Statistic, Row, Col, Typography,
     Divider, Tag, Button, Space, Tooltip, Modal, Select, Badge, Avatar, List
 } from "antd";
-import {
-    UserOutlined, PhoneOutlined, MailOutlined, IdcardOutlined, CarOutlined,
-    EyeOutlined, ReloadOutlined, CheckCircleOutlined, CloseCircleOutlined, ClockCircleOutlined,
-    FilePdfOutlined, DollarOutlined, WalletOutlined, ArrowDownOutlined
-} from "@ant-design/icons";
+import UserOutlined from "@ant-design/icons/es/icons/UserOutlined";
+import PhoneOutlined from "@ant-design/icons/es/icons/PhoneOutlined";
+import MailOutlined from "@ant-design/icons/es/icons/MailOutlined";
+import IdcardOutlined from "@ant-design/icons/es/icons/IdcardOutlined";
+import CarOutlined from "@ant-design/icons/es/icons/CarOutlined";
+import EyeOutlined from "@ant-design/icons/es/icons/EyeOutlined";
+import ReloadOutlined from "@ant-design/icons/es/icons/ReloadOutlined";
+import CheckCircleOutlined from "@ant-design/icons/es/icons/CheckCircleOutlined";
+import CloseCircleOutlined from "@ant-design/icons/es/icons/CloseCircleOutlined";
+import ClockCircleOutlined from "@ant-design/icons/es/icons/ClockCircleOutlined";
+import FilePdfOutlined from "@ant-design/icons/es/icons/FilePdfOutlined";
+import DollarOutlined from "@ant-design/icons/es/icons/DollarOutlined";
+import WalletOutlined from "@ant-design/icons/es/icons/WalletOutlined";
+import ArrowDownOutlined from "@ant-design/icons/es/icons/ArrowDownOutlined";
 import { toast } from "react-hot-toast";
 import { axiosInstance } from "../../../lib/axios";
 

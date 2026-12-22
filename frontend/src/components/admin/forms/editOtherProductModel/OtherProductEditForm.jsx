@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import { Form, Row, Col, Card, Spinner, Button } from "react-bootstrap";
-import { CheckCircle } from "react-feather";
+import CheckCircle from "react-feather/dist/icons/check-circle";
 
 import BasicInfoSection from "./BasicInfoSection";
 import PricingSection from "./PricingSection";
@@ -53,7 +53,7 @@ const OtherProductEditForm = () => {
             try {
                 setCategoriesLoading(true);
                 const [cats, product] = await Promise.all([
-                    OtherProductService.getCategories().catch((e) => {
+                    OtherProductService.getCategories().catch(() => {
                         setCategoriesError("Failed to load categories");
                         return [];
                     }),

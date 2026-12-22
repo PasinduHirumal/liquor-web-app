@@ -36,7 +36,7 @@ function DriverVehicleInfo() {
                     vehicleInsurance: data.vehicleInsurance || "",
                     vehicleRegistration: data.vehicleRegistration || "",
                 });
-            } catch (err) {
+            } catch {
                 toast.error("Failed to fetch driver data");
             } finally {
                 setLoading(false);

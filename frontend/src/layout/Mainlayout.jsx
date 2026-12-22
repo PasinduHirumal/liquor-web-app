@@ -1,5 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { Outlet } from "react-router-dom";
+import RouteLoader from "../common/RouteLoader";
 import useAdminAuthStore from "../stores/adminAuthStore";
 import useUserAuthStore from "../stores/userAuthStore";
 import AdminNavbar from "../components/admin/AdminNavbar";
@@ -21,7 +22,9 @@ const MainLayout = () => {
                 <PublicNavbar />
             )}
             <div style={{ paddingTop: "64px" }}>
-                <Outlet />
+                <Suspense fallback={<RouteLoader />}>
+                    <Outlet />
+                </Suspense>
             </div>
             <Footer />
         </>

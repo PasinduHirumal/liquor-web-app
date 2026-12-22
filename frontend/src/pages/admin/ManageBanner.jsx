@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { axiosInstance } from "../../lib/axios";
 import CreateBannerModal from "../../components/admin/forms/CreateBannerModal";
 import EditBannerModal from "../../components/admin/forms/EditBannerModal";
@@ -30,7 +30,7 @@ function ManageBanner() {
     const [isActiveFilter, setIsActiveFilter] = useState("");
     const [isLiquorFilter, setIsLiquorFilter] = useState("");
 
-    const fetchBanners = async () => {
+    const fetchBanners = useCallback(async () => {
         setLoading(true);
         try {
             const params = {};
@@ -47,11 +47,11 @@ function ManageBanner() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [isActiveFilter, isLiquorFilter]);
 
     useEffect(() => {
         fetchBanners();
-    }, [isActiveFilter, isLiquorFilter]);
+    }, [fetchBanners]);
 
     return (
         <div className="bg-white p-6 rounded-0 shadow-sm">

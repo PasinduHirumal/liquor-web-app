@@ -12,14 +12,14 @@ import { axiosInstance } from "../../../lib/axios";
 import "../../../styles/OtherProductDetail.css";
 import DeleteOtherProductButton from "../../../components/admin/buttons/DeleteOtherProductButton";
 import ViewProductHistory from "../../../common/ViewProductHistory";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import { styled } from "@mui/system";
 import RatingStars from "../../../common/RatingStars";
 import RatingCommentCards from "../../../common/RatingCommentcards";
 import useAdminAuthStore from "../../../stores/adminAuthStore";
 import CartButton from "../../../common/CartButton";
 
-const OriginBadge = styled(Chip)(({ theme, origin }) => ({
+const OriginBadge = styled(Chip)(() => ({
     position: "absolute",
     top: "16px",
     right: "16px",

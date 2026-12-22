@@ -8,9 +8,10 @@ import {
     Table, Button, Space, Tag, Switch,
     Card, Row, Col, Typography, Select, Badge, Tooltip
 } from 'antd';
-import {
-    PlusOutlined, ReloadOutlined, FilterOutlined, RightOutlined
-} from '@ant-design/icons';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
+import FilterOutlined from '@ant-design/icons/es/icons/FilterOutlined';
+import RightOutlined from '@ant-design/icons/es/icons/RightOutlined';
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -49,14 +50,16 @@ const DriverList = () => {
         }
     }, []);
 
+    const { current: currentPage, pageSize } = pagination;
+
     // Fetch drivers
     const fetchDrivers = useCallback(async () => {
         setLoading(true);
         try {
             const params = {
                 ...filters,
-                page: pagination.current,
-                limit: pagination.pageSize
+                page: currentPage,
+                limit: pageSize
             };
 
             // convert string "true"/"false" to actual boolean
@@ -93,7 +96,7 @@ const DriverList = () => {
         } finally {
             setLoading(false);
         }
-    }, [filters, pagination.current, pagination.pageSize]);
+    }, [filters, currentPage, pageSize]);
 
     useEffect(() => {
         fetchWarehouses();

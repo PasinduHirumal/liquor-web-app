@@ -8,22 +8,12 @@ import "../styles/RatingCommentCards.css";
 const RatingCommentCards = ({ productId }) => {
     const [ratings, setRatings] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [summary, setSummary] = useState({
-        total_rating_value: 0,
-        number_of_ratings: 0,
-        average_rating_value: 0,
-    });
 
     useEffect(() => {
         const fetchRatings = async () => {
             try {
                 const res = await axiosInstance.get(`/ratings/getAll/product/${productId}`);
                 setRatings(res.data?.data || []);
-                setSummary({
-                    total_rating_value: res.data?.total_rating_value || 0,
-                    number_of_ratings: res.data?.number_of_ratings || 0,
-                    average_rating_value: res.data?.average_rating_value || 0,
-                });
             } catch (err) {
                 console.error("Failed to load ratings:", err.message);
             } finally {

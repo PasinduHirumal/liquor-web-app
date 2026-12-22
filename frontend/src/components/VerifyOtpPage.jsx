@@ -1,13 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../lib/axios";
 import toast from "react-hot-toast";
 import useAdminAuthStore from "../stores/adminAuthStore";
-import useUserAuthStore from "../stores/userAuthStore";
 
 const VerifyOtpPage = () => {
     const adminAuth = useAdminAuthStore((state) => state.isAuthenticated);
-    const userAuth = useUserAuthStore((state) => state.isAuthenticated);
 
     const location = useLocation();
     const navigate = useNavigate();
@@ -23,6 +21,32 @@ const VerifyOtpPage = () => {
     const inputRefs = useRef([]);
 
     const hasSentOtp = useRef(false);
+    const loadingRef = useRef(false);
+
+    const sendOtp = useCallback(async () => {
+        if (!email || loadingRef.current) return;
+
+        loadingRef.current = true;
+        setLoading(true);
+        setSendError(false);
+        try {
+            const res = await axiosInstance.post("/verify/sendVerifyOtp", { email });
+
+            setOtpSent(true);
+            setTimeLeft(150);
+            setOtp(Array(6).fill(""));
+            inputRefs.current[0]?.focus();
+
+            toast.success(res.data.message || "OTP has been sent.");
+        } catch (err) {
+            console.error("Send OTP error:", err.response || err.message || err);
+            setSendError(true);
+            toast.error(err.response?.data?.message || "Failed to send OTP.");
+        } finally {
+            loadingRef.current = false;
+            setLoading(false);
+        }
+    }, [email]);
 
     useEffect(() => {
         if (!email) {
@@ -33,7 +57,7 @@ const VerifyOtpPage = () => {
             sendOtp();
             hasSentOtp.current = true;
         }
-    }, [email, navigate]);
+    }, [email, navigate, sendOtp]);
 
     useEffect(() => {
         if (!timeLeft) return;
@@ -55,29 +79,6 @@ const VerifyOtpPage = () => {
         const min = Math.floor(seconds / 60);
         const sec = seconds % 60;
         return `${min}:${sec < 10 ? "0" : ""}${sec}`;
-    };
-
-    const sendOtp = async () => {
-        if (!email || loading) return;
-
-        setLoading(true);
-        setSendError(false);
-        try {
-            const res = await axiosInstance.post("/verify/sendVerifyOtp", { email });
-
-            setOtpSent(true);
-            setTimeLeft(150);
-            setOtp(Array(6).fill(""));
-            inputRefs.current[0]?.focus();
-
-            toast.success(res.data.message || "OTP has been sent.");
-        } catch (err) {
-            console.error("Send OTP error:", err.response || err.message || err);
-            setSendError(true);
-            toast.error(err.response?.data?.message || "Failed to send OTP.");
-        } finally {
-            setLoading(false);
-        }
     };
 
     const handleChange = (value, index) => {

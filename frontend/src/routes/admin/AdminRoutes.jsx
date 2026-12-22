@@ -1,61 +1,34 @@
-import React from "react";
-import LiquorList from "../../pages/admin/LiquorList";
-import AdminUserList from "../../pages/admin/AdminList";
-import UserList from "../../pages/admin/UserList";
-import AdminProfile from "../../pages/admin/AdminProfile";
-import AdminNavbar from "../../components/admin/AdminNavbar";
-import useAdminAuthStore from "../../stores/adminAuthStore";
-import { Navigate, useLocation } from "react-router-dom";
-import DriverList from "../../pages/admin/DriverList";
+import React, { lazy } from "react";
 import PublicHome from "../PublicHome";
-import LiquorProductDetail from "../../pages/admin/detailPages/LiquorProductDetail";
-import LiquorEditForm from "../../components/admin/forms/editLiquorProductModel/LiquorEditForm";
-import OtherProductList from "../../pages/admin/OtherProductList";
-import OtherProductDetail from "../../pages/admin/detailPages/OtherProductDetail";
-import OtherProductEditForm from "../../components/admin/forms/editOtherProductModel/OtherProductEditForm";
-import ManageCategory from "../../pages/admin/ManageCategory";
-import DriverDetaiPage from "../../pages/admin/detailPages/DriverDetaiPage";
-import DriverProfileInfo from "../../components/admin/forms/DriverProfileInfo";
-import DriverVehicleInfo from "../../components/admin/forms/DriverVehicleInfo";
-import DriverLocationInfo from "../../components/admin/forms/DriverLocationInfo";
-import DriverPerformanceInfo from "../../components/admin/forms/DriverPerformanceInfo";
-import DriverFinancialInfo from "../../components/admin/forms/DriverFinancialInfo";
-import DriverDocumentInfo from "../../components/admin/forms/DriverDocumentInfo";
-import OrderLIst from "../../pages/admin/OrderList";
-import OrderDetail from "../../pages/admin/detailPages/OrderDetail";
-import SystemDetail from "../../pages/admin/SystemDetail";
-import Report from "../../pages/admin/report/Report";
-import ManageBanner from "../../pages/admin/ManageBanner";
-import SuperMarket from "../../pages/admin/SuperMarket";
-import AppInfo from "../../pages/admin/AppInfo";
-import Payment from "../../pages/admin/payments/Payment";
-import AdminRegister from "../../pages/admin/AdminRegister";
+import AdminProtectedRoute from "./AdminProtectedRoute";
 
-const Loader = () => (
-    <div className="d-flex justify-content-center align-items-center mt-5 pt-5">
-        <div className="spinner-border text-primary" role="status" aria-hidden="true"></div>
-        <span className="ms-2">Loading...</span>
-    </div>
-);
-
-
-const AdminProtectedRoute = ({ children }) => {
-    const { loading, isAuthenticated } = useAdminAuthStore();
-    const location = useLocation();
-
-    if (loading) return <Loader />;
-
-    if (!isAuthenticated) {
-        return <Navigate to="/" state={{ from: location }} replace />;
-    }
-
-    return (
-        <>
-            <AdminNavbar />
-            {children}
-        </>
-    );
-};
+const LiquorList = lazy(() => import("../../pages/admin/LiquorList"));
+const AdminUserList = lazy(() => import("../../pages/admin/AdminList"));
+const UserList = lazy(() => import("../../pages/admin/UserList"));
+const AdminProfile = lazy(() => import("../../pages/admin/AdminProfile"));
+const DriverList = lazy(() => import("../../pages/admin/DriverList"));
+const LiquorProductDetail = lazy(() => import("../../pages/admin/detailPages/LiquorProductDetail"));
+const LiquorEditForm = lazy(() => import("../../components/admin/forms/editLiquorProductModel/LiquorEditForm"));
+const OtherProductList = lazy(() => import("../../pages/admin/OtherProductList"));
+const OtherProductDetail = lazy(() => import("../../pages/admin/detailPages/OtherProductDetail"));
+const OtherProductEditForm = lazy(() => import("../../components/admin/forms/editOtherProductModel/OtherProductEditForm"));
+const ManageCategory = lazy(() => import("../../pages/admin/ManageCategory"));
+const DriverDetaiPage = lazy(() => import("../../pages/admin/detailPages/DriverDetaiPage"));
+const DriverProfileInfo = lazy(() => import("../../components/admin/forms/DriverProfileInfo"));
+const DriverVehicleInfo = lazy(() => import("../../components/admin/forms/DriverVehicleInfo"));
+const DriverLocationInfo = lazy(() => import("../../components/admin/forms/DriverLocationInfo"));
+const DriverPerformanceInfo = lazy(() => import("../../components/admin/forms/DriverPerformanceInfo"));
+const DriverFinancialInfo = lazy(() => import("../../components/admin/forms/DriverFinancialInfo"));
+const DriverDocumentInfo = lazy(() => import("../../components/admin/forms/DriverDocumentInfo"));
+const OrderLIst = lazy(() => import("../../pages/admin/OrderList"));
+const OrderDetail = lazy(() => import("../../pages/admin/detailPages/OrderDetail"));
+const SystemDetail = lazy(() => import("../../pages/admin/SystemDetail"));
+const Report = lazy(() => import("../../pages/admin/report/Report"));
+const ManageBanner = lazy(() => import("../../pages/admin/ManageBanner"));
+const SuperMarket = lazy(() => import("../../pages/admin/SuperMarket"));
+const AppInfo = lazy(() => import("../../pages/admin/AppInfo"));
+const Payment = lazy(() => import("../../pages/admin/payments/Payment"));
+const AdminRegister = lazy(() => import("../../pages/admin/AdminRegister"));
 
 export const adminRoutes = [
     {

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { axiosInstance } from '../../lib/axios';
 import toast from 'react-hot-toast';
 import AdminUserRowEditable from '../../components/admin/AdminUserRowEditable';
 import { Select, Button, Space, Spin, Typography, Table, Tag } from 'antd';
-import { ReloadOutlined } from '@ant-design/icons';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
 import { useNavigate } from 'react-router-dom';
 
 const { Title } = Typography;
@@ -20,7 +20,7 @@ const AdminUserList = () => {
     where_house_id: ''
   });
 
-  const fetchAdmins = async () => {
+  const fetchAdmins = useCallback(async () => {
     setLoading(true);
     try {
       const params = {};
@@ -36,9 +36,9 @@ const AdminUserList = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter]);
 
-  const fetchWarehouses = async () => {
+  const fetchWarehouses = useCallback(async () => {
     try {
       const response = await axiosInstance.get('/system/details');
       setWarehouses(response.data.data || []);
@@ -46,7 +46,7 @@ const AdminUserList = () => {
       console.error('Error fetching warehouses:', error);
       toast.error('Failed to fetch warehouses');
     }
-  };
+  }, []);
 
   const handleFilterChange = (field, value) => {
     setFilter(prev => ({
@@ -59,16 +59,19 @@ const AdminUserList = () => {
     setAdmins((prev) => prev.filter((admin) => admin.id !== deletedId));
   };
 
-  const handleUpdateLocal = (updatedAdmin) => {
+  const handleUpdateLocal = useCallback((updatedAdmin) => {
     setAdmins((prev) =>
       prev.map((admin) => (admin.id === updatedAdmin.id ? { ...admin, ...updatedAdmin } : admin))
     );
-  };
+  }, []);
 
   useEffect(() => {
     fetchWarehouses();
+  }, [fetchWarehouses]);
+
+  useEffect(() => {
     fetchAdmins();
-  }, [filter]);
+  }, [fetchAdmins]);
 
   const columns = [
     {

@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { axiosInstance } from "../../lib/axios";
 import OtherProductCard from "../../common/OtherProductCard";
 import { Button, Form, Row, Col } from "react-bootstrap";
 import CreateProductModal from "../../components/admin/forms/createOtherProductModel/CreateProductModal";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 
 const OtherProductList = () => {
     const [products, setProducts] = useState([]);
@@ -21,21 +21,7 @@ const OtherProductList = () => {
     const [searchTerm, setSearchTerm] = useState("");
     const [isSearching, setIsSearching] = useState(false);
 
-    // Fetch categories on mount
-    useEffect(() => {
-        fetchCategories();
-    }, []);
-
-    // Fetch products whenever filters change (or search term)
-    useEffect(() => {
-        if (searchTerm.trim()) {
-            debouncedSearch(searchTerm, filters);
-        } else {
-            fetchProducts();
-        }
-    }, [filters, searchTerm]);
-
-    const fetchCategories = async () => {
+    const fetchCategories = useCallback(async () => {
         try {
             const response = await axiosInstance.get("/categories/getAll");
             const activeCategories = (response.data.data || []).filter(
@@ -45,9 +31,9 @@ const OtherProductList = () => {
         } catch (err) {
             console.error("Failed to fetch categories:", err);
         }
-    };
+    }, []);
 
-    const fetchProducts = async () => {
+    const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
             setError(null);
@@ -64,41 +50,59 @@ const OtherProductList = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [filters]);
 
     // Debounced search with multi-word support
-    const debouncedSearch = useCallback(
-        debounce(async (query, filters) => {
-            try {
-                setIsSearching(true);
+    const debouncedSearch = useMemo(
+        () =>
+            debounce(async (query, activeFilters) => {
+                try {
+                    setIsSearching(true);
 
-                // detect if multi-word
-                const isMultiWord = query.trim().split(/\s+/).length > 1;
+                    // detect if multi-word
+                    const isMultiWord = query.trim().split(/\s+/).length > 1;
 
-                const params = {
-                    q: query.trim(),
-                    multiWord: isMultiWord,
-                };
-                if (filters.is_active !== "") params.is_active = filters.is_active;
-                if (filters.is_in_stock !== "") params.is_in_stock = filters.is_in_stock;
-                if (filters.category_id) params.category_id = filters.category_id;
+                    const params = {
+                        q: query.trim(),
+                        multiWord: isMultiWord,
+                    };
+                    if (activeFilters.is_active !== "") params.is_active = activeFilters.is_active;
+                    if (activeFilters.is_in_stock !== "") params.is_in_stock = activeFilters.is_in_stock;
+                    if (activeFilters.category_id) params.category_id = activeFilters.category_id;
 
-                const response = await axiosInstance.get(
-                    "/other-products/search/dashboard",
-                    { params }
-                );
+                    const response = await axiosInstance.get(
+                        "/other-products/search/dashboard",
+                        { params }
+                    );
 
-                setProducts(response.data.data || []);
-                setError(null);
-            } catch (err) {
-                console.error("Search error:", err);
-                setError(err.message || "Failed to search products");
-            } finally {
-                setIsSearching(false);
-            }
-        }, 500),
+                    setProducts(response.data.data || []);
+                    setError(null);
+                } catch (err) {
+                    console.error("Search error:", err);
+                    setError(err.message || "Failed to search products");
+                } finally {
+                    setIsSearching(false);
+                }
+            }, 500),
         []
     );
+
+    // Fetch categories on mount
+    useEffect(() => {
+        fetchCategories();
+    }, [fetchCategories]);
+
+    // Fetch products whenever filters change (or search term)
+    useEffect(() => {
+        if (searchTerm.trim()) {
+            debouncedSearch(searchTerm, filters);
+        } else {
+            fetchProducts();
+        }
+        return () => {
+            debouncedSearch.cancel();
+        };
+    }, [filters, searchTerm, debouncedSearch, fetchProducts]);
 
     const handleFilterChange = (e) => {
         const { name, value } = e.target;

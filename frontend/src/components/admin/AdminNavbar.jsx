@@ -1,12 +1,22 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import {
-    AppBar, Toolbar, IconButton, Button, useMediaQuery, useTheme, Collapse,
-    List, ListItemButton, ListItemText, ListSubheader, Badge, Slide,
-} from "@mui/material";
-import {
-    Menu as MenuIcon, Close as CloseIcon, Logout as LogoutIcon, ExpandMore, ExpandLess,
-} from "@mui/icons-material";
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import IconButton from "@mui/material/IconButton";
+import Button from "@mui/material/Button";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import Collapse from "@mui/material/Collapse";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemText from "@mui/material/ListItemText";
+import ListSubheader from "@mui/material/ListSubheader";
+import Badge from "@mui/material/Badge";
+import Slide from "@mui/material/Slide";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
+import LogoutIcon from "@mui/icons-material/Logout";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import ExpandLess from "@mui/icons-material/ExpandLess";
 import useAdminAuthStore from "../../stores/adminAuthStore";
 import { getPendingOrdersCount } from "../../lib/orderApi";
 import ConfirmLogoutDialog from "../../common/ConfirmLogoutDialog";
@@ -34,7 +44,6 @@ const AdminNavbar = () => {
     const isSuperAdmin =
         user?.role === "super_admin" || user?.roles?.includes("super_admin");
 
-    const theme = useTheme();
     const isMobile = useMediaQuery("(max-width:1150px)");
 
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

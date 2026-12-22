@@ -21,7 +21,7 @@ export default function CartButton({ productId, disabled = false }) {
 
                 if (!active) return;
                 setIsInCart(Boolean(res.data?.data?.isItemInCart));
-            } catch (error) {
+            } catch {
                 if (!active) return;
                 setIsInCart(false);
             } finally {

@@ -148,7 +148,7 @@ export default function MyOrders() {
                 {/* Orders List */}
                 <div className="row">
                     <div className="col-12">
-                        {orders.map((order, index) => (
+                        {orders.map((order) => (
                             <div key={order.order_id} className="card mb-4 shadow-sm border-0">
                                 <div className="card-header bg-white py-3">
                                     <div className="row align-items-center">

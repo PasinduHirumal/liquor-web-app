@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import { axiosInstance } from '../../../lib/axios';
 import toast from 'react-hot-toast';
 import ConfirmDeleteDialog from '../../../common/ConfirmDeleteDialog';

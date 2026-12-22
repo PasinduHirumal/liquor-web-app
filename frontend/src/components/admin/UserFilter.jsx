@@ -1,6 +1,6 @@
 import React from 'react';
 import { Select, Button, Space } from 'antd';
-import { CloseCircleOutlined } from '@ant-design/icons';
+import CloseCircleOutlined from '@ant-design/icons/es/icons/CloseCircleOutlined';
 import '../../styles/UserFilter.css';
 
 const { Option } = Select;

@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 import { axiosInstance } from '../../../lib/axios';
 import ConfirmDeleteDialog from '../../../common/ConfirmDeleteDialog';
 import { Button } from 'antd';
-import { DeleteOutlined } from '@ant-design/icons';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 
 const DeleteAdminButton = ({ adminId, onSuccess }) => {
     const [isLoading, setIsLoading] = useState(false);

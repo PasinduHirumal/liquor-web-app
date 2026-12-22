@@ -192,6 +192,12 @@ const UserLogin = () => {
                     </button>
                 </div>
 
+                {error && (
+                    <div className="alert alert-danger py-2 mb-3" role="alert">
+                        {error}
+                    </div>
+                )}
+
                 <button
                     type="submit"
                     className="btn btn-primary w-100"

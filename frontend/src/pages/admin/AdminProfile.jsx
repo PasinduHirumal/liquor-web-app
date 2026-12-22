@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../../lib/axios";
 import toast from "react-hot-toast";
-import { format } from "date-fns";
+import format from "date-fns/format";
 import { FaUserCircle} from "react-icons/fa";
 import { Spin, Alert, Button, Card, Tag, Typography } from "antd";
 
@@ -15,7 +15,7 @@ const AdminProfile = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const fetchAdminDetails = async () => {
+    const fetchAdminDetails = useCallback(async () => {
         try {
             setLoading(true);
             setError(null);
@@ -29,11 +29,11 @@ const AdminProfile = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [id]);
 
     useEffect(() => {
         fetchAdminDetails();
-    }, [id]);
+    }, [fetchAdminDetails]);
 
     const formatDate = (dateString) => {
         if (!dateString) return "N/A";

@@ -6,7 +6,7 @@ import {
     FaWineBottle, FaBoxOpen, FaCalendarAlt, FaEdit,
     FaCheckCircle, FaTimesCircle, FaArrowLeft, FaPercentage, FaGlobe
 } from "react-icons/fa";
-import { Chip } from "@mui/material";
+import Chip from "@mui/material/Chip";
 import { styled } from "@mui/system";
 import "../../../styles/LiquorProductDetail.css";
 import toast from "react-hot-toast";
@@ -19,7 +19,7 @@ import RatingCommentCards from "../../../common/RatingCommentcards";
 import useAdminAuthStore from "../../../stores/adminAuthStore";
 import WhatsAppButton from "../../../common/WhatsAppButton";
 
-const OriginBadge = styled(Chip)(({ theme, origin }) => ({
+const OriginBadge = styled(Chip)(() => ({
     position: "absolute",
     top: "16px",
     right: "16px",
@@ -55,7 +55,7 @@ const LiquorProductDetail = () => {
 
                 setProduct(productData);
                 setActiveImage(productData.main_image || productData.images?.[0] || null);
-            } catch (err) {
+            } catch {
                 toast.error("Failed to load product details. Please try again later.");
                 navigate("/liquor-list");
             } finally {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { axiosInstance } from '../../lib/axios';
 import toast from 'react-hot-toast';
 import {
@@ -6,13 +6,11 @@ import {
     TableContainer, TableHead, TableRow, CircularProgress, Chip, Dialog, DialogTitle, DialogContent, DialogActions,
     DialogContentText, IconButton, Tooltip, FormControl, InputLabel, Select, MenuItem, Avatar
 } from '@mui/material';
-import {
-    Edit as EditIcon,
-    Delete as DeleteIcon,
-    Add as AddIcon,
-    Cancel as CancelIcon,
-    CloudUpload as CloudUploadIcon
-} from '@mui/icons-material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import CancelIcon from '@mui/icons-material/Cancel';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
 import ClearCategoriesButton from '../../components/admin/ClearCategoriesButton';
 
@@ -30,8 +28,6 @@ const theme = createTheme({
 const ManageCategory = () => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [imageLoading, setImageLoading] = useState(false);
-    const [selectedImage, setSelectedImage] = useState(null);
     const [imagePreview, setImagePreview] = useState(null);
 
     const [filters, setFilters] = useState({
@@ -54,7 +50,7 @@ const ManageCategory = () => {
     const [openEditDialog, setOpenEditDialog] = useState(false);
     const [openCreateDialog, setOpenCreateDialog] = useState(false);
 
-    const fetchCategories = async () => {
+    const fetchCategories = useCallback(async () => {
         setLoading(true);
         try {
             const params = {};
@@ -68,11 +64,11 @@ const ManageCategory = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [filters]);
 
     useEffect(() => {
         fetchCategories();
-    }, [filters]);
+    }, [fetchCategories]);
 
     const handleFilterChange = (e) => {
         const { name, value } = e.target;
@@ -103,8 +99,6 @@ const ManageCategory = () => {
                 toast.error('File size too large. Maximum 5MB allowed');
                 return;
             }
-
-            setSelectedImage(file);
 
             const reader = new FileReader();
             reader.onloadend = () => {
@@ -158,7 +152,6 @@ const ManageCategory = () => {
         setCurrentCategoryId(category.category_id);
         setEditMode(true);
         setImagePreview(category.icon || null);
-        setSelectedImage(null);
         setOpenEditDialog(true);
     };
 
@@ -194,7 +187,6 @@ const ManageCategory = () => {
             is_liquor: false,
             icon: null
         });
-        setSelectedImage(null);
         setImagePreview(null);
         setEditMode(false);
         setCurrentCategoryId(null);
@@ -447,16 +439,16 @@ const ManageCategory = () => {
                         </Grid>
                     </DialogContent>
                     <DialogActions>
-                        <Button onClick={handleCloseCreateDialog} startIcon={<CancelIcon />} disabled={loading || imageLoading}>
+                        <Button onClick={handleCloseCreateDialog} startIcon={<CancelIcon />} disabled={loading}>
                             Cancel
                         </Button>
                         <Button
                             onClick={handleSubmit}
                             startIcon={<AddIcon />}
                             variant="contained"
-                            disabled={loading || imageLoading}
+                            disabled={loading}
                         >
-                            {loading || imageLoading ? 'Processing...' : 'Create'}
+                            {loading ? 'Processing...' : 'Create'}
                         </Button>
                     </DialogActions>
                 </Dialog>
@@ -538,16 +530,16 @@ const ManageCategory = () => {
                         </Grid>
                     </DialogContent>
                     <DialogActions>
-                        <Button onClick={handleCloseEditDialog} startIcon={<CancelIcon />} disabled={loading || imageLoading}>
+                        <Button onClick={handleCloseEditDialog} startIcon={<CancelIcon />} disabled={loading}>
                             Cancel
                         </Button>
                         <Button
                             onClick={handleSubmit}
                             startIcon={<EditIcon />}
                             variant="contained"
-                            disabled={loading || imageLoading}
+                            disabled={loading}
                         >
-                            {loading || imageLoading ? 'Updating...' : 'Update'}
+                            {loading ? 'Updating...' : 'Update'}
                         </Button>
                     </DialogActions>
                 </Dialog>

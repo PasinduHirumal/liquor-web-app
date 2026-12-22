@@ -1,6 +1,7 @@
 import React from "react";
 import { Card, Form, Button, Image, Alert } from "react-bootstrap";
-import { UploadCloud, XCircle } from "react-feather";
+import UploadCloud from "react-feather/dist/icons/upload-cloud";
+import XCircle from "react-feather/dist/icons/x-circle";
 
 const AdditionalImagesSection = ({
     existingImages,

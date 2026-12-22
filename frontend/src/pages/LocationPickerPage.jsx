@@ -4,7 +4,6 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import toast from "react-hot-toast";
 import { axiosInstance } from "../lib/axios";
-import useUserAuthStore from "../stores/userAuthStore";
 import "leaflet/dist/leaflet.css";
 
 // Fix default marker icon issue
@@ -19,7 +18,6 @@ const defaultCenter = [7.2083, 79.8358]; // Negombo, Sri Lanka
 
 export default function LocationPickerPage() {
     const navigate = useNavigate();
-    const { user } = useUserAuthStore();
     const [marker, setMarker] = useState(null);
     const [loading, setLoading] = useState(false);
     const [creatingAddress, setCreatingAddress] = useState(false);

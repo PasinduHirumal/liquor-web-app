@@ -6,7 +6,9 @@ import {
     Button,
     Tooltip,
 } from "antd";
-import { HistoryOutlined, DollarOutlined, ReloadOutlined } from "@ant-design/icons";
+import HistoryOutlined from "@ant-design/icons/es/icons/HistoryOutlined";
+import DollarOutlined from "@ant-design/icons/es/icons/DollarOutlined";
+import ReloadOutlined from "@ant-design/icons/es/icons/ReloadOutlined";
 import toast from "react-hot-toast";
 import { axiosInstance } from "../../../lib/axios.js";
 import DriverEarningHistoryModal from "../../../components/admin/payment/DriverEarningHistoryModal.jsx";

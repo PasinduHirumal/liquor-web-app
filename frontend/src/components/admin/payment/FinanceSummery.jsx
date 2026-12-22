@@ -4,7 +4,7 @@ import {
     Card, Spin, Alert, Statistic, Row, Col, Typography, Divider,
     Collapse, Button
 } from "antd";
-import { ReloadOutlined } from "@ant-design/icons";
+import ReloadOutlined from "@ant-design/icons/es/icons/ReloadOutlined";
 import { axiosInstance } from "../../../lib/axios";
 
 const { Title, Text } = Typography;

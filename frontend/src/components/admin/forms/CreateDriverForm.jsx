@@ -22,7 +22,7 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
         try {
             const response = await axiosInstance.get('/system/details');
             setWarehouses(response.data.data);
-        } catch (err) {
+        } catch {
             toast.error('Failed to load warehouses');
         } finally {
             setWarehouseLoading(false);

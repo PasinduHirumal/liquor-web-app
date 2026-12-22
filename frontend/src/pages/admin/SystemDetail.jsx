@@ -4,10 +4,12 @@ import {
     Table, Card, Row, Col, Typography,
     Button, Space, Tag, Modal, Descriptions, Popconfirm
 } from "antd";
-import {
-    EditOutlined, ReloadOutlined, PlusOutlined,
-    UserOutlined, CarOutlined, DeleteOutlined
-} from '@ant-design/icons';
+import EditOutlined from '@ant-design/icons/es/icons/EditOutlined';
+import ReloadOutlined from '@ant-design/icons/es/icons/ReloadOutlined';
+import PlusOutlined from '@ant-design/icons/es/icons/PlusOutlined';
+import UserOutlined from '@ant-design/icons/es/icons/UserOutlined';
+import CarOutlined from '@ant-design/icons/es/icons/CarOutlined';
+import DeleteOutlined from '@ant-design/icons/es/icons/DeleteOutlined';
 import toast from "react-hot-toast";
 import EditSystemModal from "../../components/admin/forms/EditSystemModal";
 import CreateSystemModal from "../../components/admin/forms/CreateSystemModal";

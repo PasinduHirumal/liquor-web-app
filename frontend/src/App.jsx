@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { Suspense, lazy, useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -7,24 +7,24 @@ import {
 } from "react-router-dom";
 
 import ToastProvider from "./common/ToastProvider";
-import Login from "./routes/Login";
-import Register from "./routes/Register";
-import VerifyOtpPage from "./components/VerifyOtpPage";
-import ResetPassword from "./components/ResetPassword";
-import PublicHome from "./routes/PublicHome";
-import CategoryProducts from "./pages/CategoryProducts";
-
-import UserRegister from "./pages/user/UserRegister";
+import RouteLoader from "./common/RouteLoader";
 import useAdminAuthStore from "./stores/adminAuthStore";
 import useUserAuthStore from "./stores/userAuthStore";
 
 import { adminRoutes } from "./routes/admin/AdminRoutes";
 import { userRoutes } from "./routes/user/UserRoutes";
 import MainLayout from "./layout/Mainlayout";
-import LiquorAll from "./pages/LiquorAll";
-import OtherProductAll from "./pages/OtherProductAll";
+import PublicHome from "./routes/PublicHome";
 import ScrollToTop from "./common/ScrollToTop";
 import ScrollTopButton from "./common/ScrollTopButton";
+
+const Login = lazy(() => import("./routes/Login"));
+const VerifyOtpPage = lazy(() => import("./components/VerifyOtpPage"));
+const ResetPassword = lazy(() => import("./components/ResetPassword"));
+const CategoryProducts = lazy(() => import("./pages/CategoryProducts"));
+const UserRegister = lazy(() => import("./pages/user/UserRegister"));
+const LiquorAll = lazy(() => import("./pages/LiquorAll"));
+const OtherProductAll = lazy(() => import("./pages/OtherProductAll"));
 
 function App() {
   const adminCheckAuth = useAdminAuthStore((state) => state.checkAuth);
@@ -35,7 +35,7 @@ function App() {
   useEffect(() => {
     adminCheckAuth();
     userCheckAuth();
-  }, []);
+  }, [adminCheckAuth, userCheckAuth]);
 
   return (
     <div style={{ backgroundColor: "#010524ff" }}>
@@ -44,7 +44,8 @@ function App() {
         <ScrollToTop />
         <ScrollTopButton />
 
-        <Routes>
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
           <Route path="/" element={<MainLayout />}>
 
             <Route
@@ -104,7 +105,8 @@ function App() {
               adminAuth || userAuth ? <Navigate to="/" replace /> : <UserRegister />
             }
           />
-        </Routes>
+          </Routes>
+        </Suspense>
       </Router>
     </div>
   );

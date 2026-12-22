@@ -3,11 +3,14 @@ import {
     Card, Table, Spin, Alert, Statistic, Row, Col, Typography,
     Tag, Button, Modal, Tabs, Badge
 } from "antd";
-import {
-    ShoppingOutlined, EyeOutlined, ShopOutlined,
-    HomeOutlined, CheckCircleOutlined, CloseCircleOutlined,
-    FilePdfOutlined, ReloadOutlined
-} from "@ant-design/icons";
+import ShoppingOutlined from "@ant-design/icons/es/icons/ShoppingOutlined";
+import EyeOutlined from "@ant-design/icons/es/icons/EyeOutlined";
+import ShopOutlined from "@ant-design/icons/es/icons/ShopOutlined";
+import HomeOutlined from "@ant-design/icons/es/icons/HomeOutlined";
+import CheckCircleOutlined from "@ant-design/icons/es/icons/CheckCircleOutlined";
+import CloseCircleOutlined from "@ant-design/icons/es/icons/CloseCircleOutlined";
+import FilePdfOutlined from "@ant-design/icons/es/icons/FilePdfOutlined";
+import ReloadOutlined from "@ant-design/icons/es/icons/ReloadOutlined";
 import { toast } from "react-hot-toast"
 import { axiosInstance } from "../../../lib/axios";
 
@@ -262,20 +265,18 @@ const OrderReport = () => {
             {/* Reports Tabs */}
             <Tabs
                 defaultActiveKey="warehouses"
-                renderTabBar={(props, DefaultTabBar) => (
-                    <DefaultTabBar {...props}>
-                        {(node) => {
-                            const isActive = props.activeKey === node.key;
-                            return React.cloneElement(node, {
-                                style: {
-                                    color: isActive ? "" : "#ffffffff",
-                                    borderRadius: "6px",
-                                    transition: "all 0.3s ease",
-                                },
-                            });
-                        }}
-                    </DefaultTabBar>
-                )}
+                renderTabBar={(props, DefaultTabBar) =>
+                    React.createElement(DefaultTabBar, props, (node) => {
+                        const isActive = props.activeKey === node.key;
+                        return React.cloneElement(node, {
+                            style: {
+                                color: isActive ? "" : "#ffffffff",
+                                borderRadius: "6px",
+                                transition: "all 0.3s ease",
+                            },
+                        });
+                    })
+                }
             >
                 <TabPane tab="Warehouses Report" key="warehouses">
                     <Card title={`Warehouses (${warehouse_report?.count || 0})`}>

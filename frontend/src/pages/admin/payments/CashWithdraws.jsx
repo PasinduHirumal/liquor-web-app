@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Card, Table, Button, Typography, Spin } from "antd";
 import toast from "react-hot-toast";
 import { axiosInstance } from "../../../lib/axios";
-import { DollarOutlined } from "@ant-design/icons";
+import DollarOutlined from "@ant-design/icons/es/icons/DollarOutlined";
 import CashWithdrawModel from "../../../components/admin/payment/CashWithdrawModel";
 
 const { Title, Text } = Typography;

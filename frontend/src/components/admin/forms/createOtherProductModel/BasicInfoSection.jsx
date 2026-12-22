@@ -58,7 +58,7 @@ const BasicInfoSection = ({ formData, setFormData, isSubmitting, mainImage, setM
                     (cat) => cat.is_active && !cat.is_liquor
                 );
                 setCategories(activeCategories);
-            } catch (err) {
+            } catch {
                 toast.error("Failed to fetch categories");
             } finally {
                 setCategoriesLoading(false);

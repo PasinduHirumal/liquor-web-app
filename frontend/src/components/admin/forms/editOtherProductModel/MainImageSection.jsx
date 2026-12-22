@@ -1,6 +1,8 @@
 import React from "react";
 import { Card, Button, Form, Image } from "react-bootstrap";
-import { UploadCloud, XCircle, Image as ImageIcon } from "react-feather";
+import UploadCloud from "react-feather/dist/icons/upload-cloud";
+import XCircle from "react-feather/dist/icons/x-circle";
+import ImageIcon from "react-feather/dist/icons/image";
 
 const MainImageSection = ({ formData, onUploadMain, onRemoveMain }) => {
     return (

@@ -1,7 +1,7 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { axiosInstance } from "../lib/axios";
 import LiquorProductCard from "../common/LiquorProductCard";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 
 const LiquorAll = () => {
   const [products, setProducts] = useState([]);
@@ -37,55 +37,17 @@ const LiquorAll = () => {
     fetchCategories();
   }, []);
 
-  // Debounced search function with multi-word detection
-  const debouncedSearch = useCallback(
-    debounce(async (searchValue, filters) => {
-      if (!searchValue.trim()) {
-        fetchProductsWithFilters(filters);
-        return;
-      }
-
-      try {
-        setIsSearching(true);
-
-        // Detect if search term has multiple words
-        const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
-
-        const params = {
-          q: searchValue,
-          multiWord: isMultiWord,
-          is_liquor: true,
-          is_active: filters.is_active === "true",
-          is_in_stock: filters.is_in_stock === "true",
-        };
-
-        if (filters.categoryId) {
-          params.category_id = filters.categoryId;
-        }
-
-        const res = await axiosInstance.get("/products/search/feed", { params });
-        setProducts(res.data.data || []);
-      } catch (err) {
-        console.error("Search error:", err);
-        setError(err.message || "Failed to search products");
-      } finally {
-        setIsSearching(false);
-      }
-    }, 500),
-    []
-  );
-
   // Fetch products with filters (without search)
-  const fetchProductsWithFilters = async (filters) => {
+  const fetchProductsWithFilters = useCallback(async (activeFilters) => {
     try {
       setLoadingProducts(true);
       const params = {
         is_liquor: true,
-        is_active: filters.is_active === "true",
-        is_in_stock: filters.is_in_stock === "true",
+        is_active: activeFilters.is_active === "true",
+        is_in_stock: activeFilters.is_in_stock === "true",
       };
-      if (filters.categoryId) {
-        params.category_id = filters.categoryId;
+      if (activeFilters.categoryId) {
+        params.category_id = activeFilters.categoryId;
       }
 
       const res = await axiosInstance.get("/products/getAll", { params });
@@ -96,7 +58,46 @@ const LiquorAll = () => {
     } finally {
       setLoadingProducts(false);
     }
-  };
+  }, []);
+
+  // Debounced search function with multi-word detection
+  const debouncedSearch = useMemo(
+    () =>
+      debounce(async (searchValue, activeFilters) => {
+        if (!searchValue.trim()) {
+          fetchProductsWithFilters(activeFilters);
+          return;
+        }
+
+        try {
+          setIsSearching(true);
+
+          // Detect if search term has multiple words
+          const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
+
+          const params = {
+            q: searchValue,
+            multiWord: isMultiWord,
+            is_liquor: true,
+            is_active: activeFilters.is_active === "true",
+            is_in_stock: activeFilters.is_in_stock === "true",
+          };
+
+          if (activeFilters.categoryId) {
+            params.category_id = activeFilters.categoryId;
+          }
+
+          const res = await axiosInstance.get("/products/search/feed", { params });
+          setProducts(res.data.data || []);
+        } catch (err) {
+          console.error("Search error:", err);
+          setError(err.message || "Failed to search products");
+        } finally {
+          setIsSearching(false);
+        }
+      }, 500),
+    [fetchProductsWithFilters]
+  );
 
   // Fetch products when filters change
   useEffect(() => {
@@ -105,7 +106,10 @@ const LiquorAll = () => {
     } else {
       fetchProductsWithFilters(filters);
     }
-  }, [filters, searchTerm, debouncedSearch]);
+    return () => {
+      debouncedSearch.cancel();
+    };
+  }, [filters, searchTerm, debouncedSearch, fetchProductsWithFilters]);
 
   const handleCategoryClick = (categoryId) => {
     setFilters(prev => ({

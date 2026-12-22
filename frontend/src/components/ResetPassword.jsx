@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { axiosInstance } from "../lib/axios";
 import toast from "react-hot-toast";
-import { EyeOutlined, EyeInvisibleOutlined } from "@ant-design/icons"; // import icons
+import EyeOutlined from "@ant-design/icons/es/icons/EyeOutlined"; // import icons
+import EyeInvisibleOutlined from "@ant-design/icons/es/icons/EyeInvisibleOutlined";
 
 function ResetPassword() {
     const navigate = useNavigate();

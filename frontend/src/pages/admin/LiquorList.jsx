@@ -1,9 +1,9 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
 import { axiosInstance } from "../../lib/axios";
 import LiquorProductCard from "../../common/LiquorProductCard";
 import LiquorCreateForm from "../../components/admin/forms/createLiquorProductModel/LiquorCreateForm";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 
 const LiquorList = () => {
     const [products, setProducts] = useState([]);
@@ -22,7 +22,7 @@ const LiquorList = () => {
     const [toggleLoading, setToggleLoading] = useState(false);
 
     // fetch categories & products (without search)
-    const fetchProducts = async () => {
+    const fetchProducts = useCallback(async () => {
         try {
             setLoading(true);
 
@@ -47,41 +47,42 @@ const LiquorList = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [filters]);
 
     // search with debounce + multiword support
-    const debouncedSearch = useCallback(
-        debounce(async (searchValue, filters) => {
-            if (!searchValue.trim()) {
-                fetchProducts();
-                return;
-            }
-            try {
-                setIsSearching(true);
+    const debouncedSearch = useMemo(
+        () =>
+            debounce(async (searchValue, activeFilters) => {
+                if (!searchValue.trim()) {
+                    fetchProducts();
+                    return;
+                }
+                try {
+                    setIsSearching(true);
 
-                // detect multi-word
-                const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
+                    // detect multi-word
+                    const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
 
-                const params = {
-                    q: searchValue.trim(),
-                    multiWord: isMultiWord,
-                    is_liquor: true,
-                };
-                if (filters.is_active !== "") params.is_active = filters.is_active === "true";
-                if (filters.is_in_stock !== "") params.is_in_stock = filters.is_in_stock === "true";
-                if (filters.categoryId) params.category_id = filters.categoryId;
+                    const params = {
+                        q: searchValue.trim(),
+                        multiWord: isMultiWord,
+                        is_liquor: true,
+                    };
+                    if (activeFilters.is_active !== "") params.is_active = activeFilters.is_active === "true";
+                    if (activeFilters.is_in_stock !== "") params.is_in_stock = activeFilters.is_in_stock === "true";
+                    if (activeFilters.categoryId) params.category_id = activeFilters.categoryId;
 
-                const res = await axiosInstance.get("/products/search/dashboard", { params });
-                setProducts(res.data.data || []);
-                setError(null);
-            } catch (err) {
-                console.error("Search error:", err);
-                setError(err.message || "Failed to search products");
-            } finally {
-                setIsSearching(false);
-            }
-        }, 500),
-        []
+                    const res = await axiosInstance.get("/products/search/dashboard", { params });
+                    setProducts(res.data.data || []);
+                    setError(null);
+                } catch (err) {
+                    console.error("Search error:", err);
+                    setError(err.message || "Failed to search products");
+                } finally {
+                    setIsSearching(false);
+                }
+            }, 500),
+        [fetchProducts]
     );
 
     // effect for filters & search
@@ -91,7 +92,10 @@ const LiquorList = () => {
         } else {
             fetchProducts();
         }
-    }, [filters, searchTerm, debouncedSearch]);
+        return () => {
+            debouncedSearch.cancel();
+        };
+    }, [filters, searchTerm, debouncedSearch, fetchProducts]);
 
     const handleFilterChange = (e) => {
         const { name, value } = e.target;

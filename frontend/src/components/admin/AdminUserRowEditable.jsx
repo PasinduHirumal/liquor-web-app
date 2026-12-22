@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Select, Switch } from "antd";
 import toast from "react-hot-toast";
 import { axiosInstance } from "../../lib/axios";
@@ -14,7 +14,7 @@ const AdminUserRowEditable = ({ admin, onDeleteSuccess, onUpdateLocal, part }) =
     const [warehouses, setWarehouses] = useState([]);
     const [saving, setSaving] = useState(false);
 
-    const fetchWarehouses = async () => {
+    const fetchWarehouses = useCallback(async () => {
         try {
             const res = await axiosInstance.get("/system/details");
             setWarehouses(res.data.data || []);
@@ -22,44 +22,15 @@ const AdminUserRowEditable = ({ admin, onDeleteSuccess, onUpdateLocal, part }) =
             console.error("Failed to fetch warehouses:", error);
             toast.error("Failed to load warehouse list");
         }
-    };
+    }, []);
 
     useEffect(() => {
         if (part === "where_house_id") {
             fetchWarehouses();
         }
-    }, []);
+    }, [part, fetchWarehouses]);
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            let shouldUpdate = false;
-
-            switch (part) {
-                case "role":
-                    shouldUpdate = role !== admin.role;
-                    break;
-                case "isActive":
-                    shouldUpdate = isActive !== admin.isActive;
-                    break;
-                case "isAdminAccepted":
-                    shouldUpdate = isAdminAccepted !== admin.isAdminAccepted;
-                    break;
-                case "where_house_id":
-                    shouldUpdate = whereHouseId !== admin.where_house_id?.id;
-                    break;
-                default:
-                    break;
-            }
-
-            if (shouldUpdate) {
-                handleUpdate();
-            }
-        }, 700);
-
-        return () => clearTimeout(timer);
-    }, [role, isActive, isAdminAccepted, whereHouseId]);
-
-    const handleUpdate = async () => {
+    const handleUpdate = useCallback(async () => {
         setSaving(true);
         try {
             let updatedData = {};
@@ -110,7 +81,59 @@ const AdminUserRowEditable = ({ admin, onDeleteSuccess, onUpdateLocal, part }) =
         } finally {
             setSaving(false);
         }
-    };
+    }, [
+        part,
+        role,
+        isActive,
+        isAdminAccepted,
+        whereHouseId,
+        admin.id,
+        admin.role,
+        admin.isActive,
+        admin.isAdminAccepted,
+        admin.where_house_id?.id,
+        onUpdateLocal,
+    ]);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            let shouldUpdate = false;
+
+            switch (part) {
+                case "role":
+                    shouldUpdate = role !== admin.role;
+                    break;
+                case "isActive":
+                    shouldUpdate = isActive !== admin.isActive;
+                    break;
+                case "isAdminAccepted":
+                    shouldUpdate = isAdminAccepted !== admin.isAdminAccepted;
+                    break;
+                case "where_house_id":
+                    shouldUpdate = whereHouseId !== admin.where_house_id?.id;
+                    break;
+                default:
+                    break;
+            }
+
+            if (shouldUpdate) {
+                handleUpdate();
+            }
+        }, 700);
+
+        return () => clearTimeout(timer);
+    }, [
+        part,
+        role,
+        isActive,
+        isAdminAccepted,
+        whereHouseId,
+        admin.role,
+        admin.isActive,
+        admin.isAdminAccepted,
+        admin.where_house_id?.id,
+        handleUpdate,
+    ]);
 
     if (part === "role") {
         return (

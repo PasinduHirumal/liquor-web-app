@@ -3,7 +3,8 @@ import { axiosInstance } from "../../lib/axios";
 import {
     Table, Tabs, Typography, Spin, Alert, Card, Switch, Tag, Button, InputNumber,
 } from "antd";
-import { EditOutlined, SaveOutlined } from "@ant-design/icons";
+import EditOutlined from "@ant-design/icons/es/icons/EditOutlined";
+import SaveOutlined from "@ant-design/icons/es/icons/SaveOutlined";
 import { FaCarSide } from "react-icons/fa";
 import { MdSmartphone } from "react-icons/md";
 import toast from "react-hot-toast";

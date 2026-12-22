@@ -25,7 +25,7 @@ const AdminLogin = () => {
         setFormData({ email: "", phone: "", password: "" });
         setShowPassword(false);
         resetError();
-    }, [loginMethod]);
+    }, [loginMethod, resetError]);
 
     useEffect(() => {
         if (isAuthenticated) {

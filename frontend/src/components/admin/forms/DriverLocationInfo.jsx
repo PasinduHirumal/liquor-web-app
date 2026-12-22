@@ -4,6 +4,21 @@ import { axiosInstance } from '../../../lib/axios';
 import '../../../styles/LocationEditForm.css'
 import toast from 'react-hot-toast';
 
+const DELIVERY_TYPES = [
+    'food', 'grocery', 'pharmacy', 'electronics',
+    'documents', 'other'
+];
+
+const DEFAULT_WORKING_HOURS = {
+    monday: { start: '', end: '', isWorking: true },
+    tuesday: { start: '', end: '', isWorking: true },
+    wednesday: { start: '', end: '', isWorking: true },
+    thursday: { start: '', end: '', isWorking: true },
+    friday: { start: '', end: '', isWorking: true },
+    saturday: { start: '', end: '', isWorking: true },
+    sunday: { start: '', end: '', isWorking: true }
+};
+
 function DriverLocationInfo() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -14,22 +29,11 @@ function DriverLocationInfo() {
         deliveryZones: '',
         maxDeliveryRadius: 10,
         preferredDeliveryTypes: [],
-        workingHours: {
-            monday: { start: '', end: '', isWorking: true },
-            tuesday: { start: '', end: '', isWorking: true },
-            wednesday: { start: '', end: '', isWorking: true },
-            thursday: { start: '', end: '', isWorking: true },
-            friday: { start: '', end: '', isWorking: true },
-            saturday: { start: '', end: '', isWorking: true },
-            sunday: { start: '', end: '', isWorking: true }
-        }
+        workingHours: DEFAULT_WORKING_HOURS
     });
     const [errors, setErrors] = useState({});
 
-    const deliveryTypes = [
-        'food', 'grocery', 'pharmacy', 'electronics',
-        'documents', 'other'
-    ];
+    const deliveryTypes = DELIVERY_TYPES;
 
     useEffect(() => {
         const fetchDriverData = async () => {
@@ -44,9 +48,9 @@ function DriverLocationInfo() {
                     deliveryZones: (driverData.deliveryZones || []).join(', '),
                     maxDeliveryRadius: driverData.maxDeliveryRadius || 10,
                     preferredDeliveryTypes: (driverData.preferredDeliveryTypes || []).filter(t =>
-                        deliveryTypes.includes(t)
+                        DELIVERY_TYPES.includes(t)
                     ),
-                    workingHours: driverData.workingHours || formData.workingHours
+                    workingHours: driverData.workingHours || DEFAULT_WORKING_HOURS
                 });
             } catch (error) {
                 toast.error('Failed to fetch driver data');

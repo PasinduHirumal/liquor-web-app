@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { Modal, Input, Button, Spin, Alert, Empty } from "antd";
-import { SearchOutlined, CloseOutlined } from "@ant-design/icons";
+import SearchOutlined from "@ant-design/icons/es/icons/SearchOutlined";
+import CloseOutlined from "@ant-design/icons/es/icons/CloseOutlined";
 import { axiosInstance } from "../lib/axios";
 import LiquorProductCard from "./LiquorProductCard";
 import OtherProductCard from "./OtherProductCard";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 
 const SearchModal = ({ open, onClose }) => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -13,7 +14,7 @@ const SearchModal = ({ open, onClose }) => {
   const [error, setError] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
 
-  const fetchSearchResults = async (value) => {
+  const fetchSearchResults = useCallback(async (value) => {
     if (!value.trim()) {
       setSearchResults([]);
       setHasSearched(false);
@@ -45,14 +46,15 @@ const SearchModal = ({ open, onClose }) => {
       setLoading(false);
       setHasSearched(true);
     }
-  };
+  }, []);
 
   // Debounced search function
-  const debouncedSearch = useCallback(
-    debounce((value) => {
-      fetchSearchResults(value);
-    }, 500),
-    [] // Ensure it's created only once
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((value) => {
+        fetchSearchResults(value);
+      }, 500),
+    [fetchSearchResults]
   );
 
   // Trigger search automatically when searchTerm changes

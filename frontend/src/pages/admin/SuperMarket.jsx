@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Table, Tag, Spin, message, Button, Space, Tooltip, Input, Popconfirm } from "antd";
-import { EditOutlined, SearchOutlined, DeleteOutlined } from "@ant-design/icons";
+import { Table, Tag, Spin, Button, Space, Tooltip, Input, Popconfirm } from "antd";
+import EditOutlined from "@ant-design/icons/es/icons/EditOutlined";
+import SearchOutlined from "@ant-design/icons/es/icons/SearchOutlined";
+import DeleteOutlined from "@ant-design/icons/es/icons/DeleteOutlined";
 import { axiosInstance } from "../../lib/axios";
 import CreateSuperMarketModal from "../../components/admin/forms/CreateSuperMarketModal";
 import EditSuperMarketModal from "../../components/admin/forms/EditSuperMarketModal";

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../../../lib/axios";
-import { ArrowLeft } from "react-bootstrap-icons";
+import ArrowLeft from "react-bootstrap-icons/dist/icons/arrow-left";
 import toast from "react-hot-toast";
 
 const DriverProfileInfo = () => {
@@ -58,7 +58,7 @@ const DriverProfileInfo = () => {
                     emergencyContact: driverData.emergencyContact || "",
                     where_house_id: driverData.where_house_id?.id || ""
                 });
-            } catch (error) {
+            } catch {
                 toast.error("Failed to fetch data");
             } finally {
                 setLoading(false);

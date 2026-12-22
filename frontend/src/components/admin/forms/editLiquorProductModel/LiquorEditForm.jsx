@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { axiosInstance } from "../../../../lib/axios";
 import toast from "react-hot-toast";
 import { Container, Form, Row, Col, Card, Spinner, Button } from "react-bootstrap";
-import { CheckCircle } from "react-feather";
+import CheckCircle from "react-feather/dist/icons/check-circle";
 
 // Import refactored sections
 import BasicInfoSection from "./BasicInfoSection";
@@ -104,7 +104,7 @@ const LiquorEditForm = () => {
 
                 setExistingMainImage(product.main_image || null);
                 setExistingImages(product.images || []);
-            } catch (err) {
+            } catch {
                 toast.error("Failed to load product.");
                 navigate(-1);
             } finally {
@@ -203,7 +203,7 @@ const LiquorEditForm = () => {
         try {
             const base64Image = await fileToBase64(file);
             setNewMainImageBase64(base64Image);
-        } catch (error) {
+        } catch {
             toast.error("Failed to read main image file.");
         }
     };
@@ -215,7 +215,7 @@ const LiquorEditForm = () => {
             const base64Promises = files.map((file) => fileToBase64(file));
             const base64Images = await Promise.all(base64Promises);
             setNewImagesBase64((prev) => [...prev, ...base64Images]);
-        } catch (error) {
+        } catch {
             toast.error("Failed to read image files.");
         }
     };

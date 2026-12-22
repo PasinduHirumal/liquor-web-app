@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Table, Typography, Spin, Tag, Card } from "antd";
-import { HistoryOutlined } from '@ant-design/icons';
+import HistoryOutlined from '@ant-design/icons/es/icons/HistoryOutlined';
 import toast from "react-hot-toast";
 import { axiosInstance } from "../../lib/axios";
 

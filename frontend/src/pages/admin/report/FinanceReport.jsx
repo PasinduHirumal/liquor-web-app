@@ -3,9 +3,9 @@ import {
   Card, Table, Spin, Alert, Statistic, Row, Col, Typography, Divider,
   Collapse, Tag, Button, Modal
 } from "antd";
-import {
-  DollarOutlined, ShoppingOutlined, EyeOutlined
-} from "@ant-design/icons";
+import DollarOutlined from "@ant-design/icons/es/icons/DollarOutlined";
+import ShoppingOutlined from "@ant-design/icons/es/icons/ShoppingOutlined";
+import EyeOutlined from "@ant-design/icons/es/icons/EyeOutlined";
 import { axiosInstance } from "../../../lib/axios";
 import moment from "moment";
 

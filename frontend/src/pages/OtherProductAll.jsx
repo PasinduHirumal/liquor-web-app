@@ -1,7 +1,7 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { axiosInstance } from "../lib/axios";
 import OtherProductCard from "../common/OtherProductCard";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 
 const OtherProductAll = () => {
     const [products, setProducts] = useState([]);
@@ -39,15 +39,15 @@ const OtherProductAll = () => {
     }, []);
 
     // Fetch products with filters (no search)
-    const fetchProductsWithFilters = async (filters) => {
+    const fetchProductsWithFilters = useCallback(async (activeFilters) => {
         try {
             setLoadingProducts(true);
             const params = {
                 is_liquor: false,
-                is_active: filters.is_active === "true",
-                is_in_stock: filters.is_in_stock === "true",
+                is_active: activeFilters.is_active === "true",
+                is_in_stock: activeFilters.is_in_stock === "true",
             };
-            if (filters.categoryId) params.category_id = filters.categoryId;
+            if (activeFilters.categoryId) params.category_id = activeFilters.categoryId;
 
             const res = await axiosInstance.get("/other-products/getAll", { params });
             setProducts(res.data.data || []);
@@ -57,39 +57,40 @@ const OtherProductAll = () => {
         } finally {
             setLoadingProducts(false);
         }
-    };
+    }, []);
 
     // Debounced search function with multiword detection
-    const debouncedSearch = useCallback(
-        debounce(async (searchValue, filters) => {
-            if (!searchValue.trim()) {
-                fetchProductsWithFilters(filters);
-                return;
-            }
+    const debouncedSearch = useMemo(
+        () =>
+            debounce(async (searchValue, activeFilters) => {
+                if (!searchValue.trim()) {
+                    fetchProductsWithFilters(activeFilters);
+                    return;
+                }
 
-            try {
-                setIsSearching(true);
-                const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
+                try {
+                    setIsSearching(true);
+                    const isMultiWord = searchValue.trim().split(/\s+/).length > 1;
 
-                const params = {
-                    q: searchValue,
-                    multiWord: isMultiWord,
-                    is_liquor: false,
-                    is_active: filters.is_active === "true",
-                    is_in_stock: filters.is_in_stock === "true",
-                };
-                if (filters.categoryId) params.category_id = filters.categoryId;
+                    const params = {
+                        q: searchValue,
+                        multiWord: isMultiWord,
+                        is_liquor: false,
+                        is_active: activeFilters.is_active === "true",
+                        is_in_stock: activeFilters.is_in_stock === "true",
+                    };
+                    if (activeFilters.categoryId) params.category_id = activeFilters.categoryId;
 
-                const res = await axiosInstance.get("/other-products/search/feed", { params });
-                setProducts(res.data.data || []);
-            } catch (err) {
-                setError(err.message || "Failed to search products");
-                console.error("Search error:", err);
-            } finally {
-                setIsSearching(false);
-            }
-        }, 500),
-        []
+                    const res = await axiosInstance.get("/other-products/search/feed", { params });
+                    setProducts(res.data.data || []);
+                } catch (err) {
+                    setError(err.message || "Failed to search products");
+                    console.error("Search error:", err);
+                } finally {
+                    setIsSearching(false);
+                }
+            }, 500),
+        [fetchProductsWithFilters]
     );
 
     // Fetch products when filters or search change
@@ -99,7 +100,10 @@ const OtherProductAll = () => {
         } else {
             fetchProductsWithFilters(filters);
         }
-    }, [filters, searchTerm, debouncedSearch]);
+        return () => {
+            debouncedSearch.cancel();
+        };
+    }, [filters, searchTerm, debouncedSearch, fetchProductsWithFilters]);
 
     const handleCategoryClick = (categoryId) => {
         setFilters((prev) => ({

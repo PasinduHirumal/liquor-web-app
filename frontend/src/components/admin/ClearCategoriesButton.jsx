@@ -2,16 +2,14 @@
 import { useState } from 'react';
 import { axiosInstance } from '../../lib/axios';
 import toast from 'react-hot-toast';
-import {
-    Button,
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogContentText,
-    DialogActions,
-    CircularProgress
-} from '@mui/material';
-import { DeleteSweep as DeleteSweepIcon } from '@mui/icons-material';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogActions from '@mui/material/DialogActions';
+import CircularProgress from '@mui/material/CircularProgress';
+import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 
 const ClearCategoriesButton = ({ onClearComplete, disabled = false }) => {
     const [openDialog, setOpenDialog] = useState(false);

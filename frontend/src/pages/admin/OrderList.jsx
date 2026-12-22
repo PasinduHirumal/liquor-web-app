@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { axiosInstance } from "../../lib/axios";
 import { Table, message, Tag, Button, Tooltip, Select } from "antd";
 import { useNavigate } from "react-router-dom";
-import { ArrowRightOutlined } from "@ant-design/icons";
+import ArrowRightOutlined from "@ant-design/icons/es/icons/ArrowRightOutlined";
 import useAdminAuthStore from "../../stores/adminAuthStore";
 
 const ORDER_STATUS = {
@@ -15,7 +15,6 @@ const ORDER_STATUS = {
 
 function OrderList() {
     const { user, isAuthenticated } = useAdminAuthStore();
-    const [orders, setOrders] = useState([]);
     const [filteredOrders, setFilteredOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [statusFilter, setStatusFilter] = useState(null);
@@ -48,9 +47,7 @@ function OrderList() {
 
                 const response = await axiosInstance.get(url);
                 if (response.data?.success) {
-                    setOrders(response.data.data);
-
-                    let filtered = response.data.data;
+                    const filtered = response.data.data;
 
                     setFilteredOrders(filtered);
                 } else {

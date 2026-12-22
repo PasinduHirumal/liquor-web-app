@@ -14,16 +14,14 @@ import {
     Button,
     Typography,
 } from "antd";
-import {
-    UserOutlined,
-    CarOutlined,
-    DollarOutlined,
-    InfoCircleOutlined,
-    ShoppingCartOutlined,
-    EnvironmentOutlined,
-    FileTextOutlined,
-    TeamOutlined,
-} from "@ant-design/icons";
+import UserOutlined from "@ant-design/icons/es/icons/UserOutlined";
+import CarOutlined from "@ant-design/icons/es/icons/CarOutlined";
+import DollarOutlined from "@ant-design/icons/es/icons/DollarOutlined";
+import InfoCircleOutlined from "@ant-design/icons/es/icons/InfoCircleOutlined";
+import ShoppingCartOutlined from "@ant-design/icons/es/icons/ShoppingCartOutlined";
+import EnvironmentOutlined from "@ant-design/icons/es/icons/EnvironmentOutlined";
+import FileTextOutlined from "@ant-design/icons/es/icons/FileTextOutlined";
+import TeamOutlined from "@ant-design/icons/es/icons/TeamOutlined";
 import AssignDriverModal from "../../../components/admin/forms/AssignDriverModal";
 import EditStatusModal from "../../../components/admin/forms/EditStatusModal";
 

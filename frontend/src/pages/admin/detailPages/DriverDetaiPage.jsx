@@ -2,18 +2,20 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from "react-router-dom";
 import {
     Avatar, Card, Tag, Spin, Button, Divider, Typography, Modal,
-    Tooltip, Grid, Row, Col, Statistic, Descriptions, Space, Image
+    Tooltip, Row, Col, Statistic, Descriptions, Space, Image
 } from 'antd';
-import {
-    EnvironmentOutlined, CarOutlined, BankOutlined, StarOutlined,
-    FileTextOutlined, EditOutlined, SafetyCertificateOutlined
-} from '@ant-design/icons';
+import EnvironmentOutlined from '@ant-design/icons/es/icons/EnvironmentOutlined';
+import CarOutlined from '@ant-design/icons/es/icons/CarOutlined';
+import BankOutlined from '@ant-design/icons/es/icons/BankOutlined';
+import StarOutlined from '@ant-design/icons/es/icons/StarOutlined';
+import FileTextOutlined from '@ant-design/icons/es/icons/FileTextOutlined';
+import EditOutlined from '@ant-design/icons/es/icons/EditOutlined';
+import SafetyCertificateOutlined from '@ant-design/icons/es/icons/SafetyCertificateOutlined';
 import { axiosInstance } from '../../../lib/axios';
 import DriverAccountStatus from '../../../components/admin/forms/DriverAccountStatus';
 import DriverHistory from '../../../components/admin/DriverHistory';
 
 const { Title, Text } = Typography;
-const { useBreakpoint } = Grid;
 
 const DriverDetailPage = () => {
     const { id } = useParams();
@@ -21,7 +23,6 @@ const DriverDetailPage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const navigate = useNavigate();
-    const screens = useBreakpoint();
 
     const [showModal, setShowModal] = useState(false);
     const handleOpen = () => setShowModal(true);
@@ -37,10 +38,6 @@ const DriverDetailPage = () => {
 
     const handleEditLocation = () => {
         navigate(`/driver-list/${id}/edit-location`);
-    };
-
-    const handleEditPerformance = () => {
-        navigate(`/driver-list/${id}/edit-performance`);
     };
 
     const handleEditFinancial = () => {

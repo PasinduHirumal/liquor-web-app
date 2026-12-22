@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { axiosInstance } from "../../../lib/axios";
-import "bootstrap/dist/css/bootstrap.min.css";
 import toast from "react-hot-toast";
 
 function EditBannerModal({ banner, onClose, onUpdated }) {

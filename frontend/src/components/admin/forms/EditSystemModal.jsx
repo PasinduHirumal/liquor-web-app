@@ -229,7 +229,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                 isLiquorActive: values.isLiquorActive,
             };
 
-            const response = await axiosInstance.patch(
+            await axiosInstance.patch(
                 `/system/update/${companyDetailId}`,
                 payload
             );

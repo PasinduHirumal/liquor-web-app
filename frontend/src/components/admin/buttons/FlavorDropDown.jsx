@@ -1,7 +1,9 @@
 import React, { useState } from "react";
-import { ChevronDown, ChevronUp, Pencil } from "lucide-react";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import ChevronUp from "lucide-react/dist/esm/icons/chevron-up";
+import Pencil from "lucide-react/dist/esm/icons/pencil";
 import FlavorEditModal from "../forms/editLiquorProductModel/FlavorEditModal";
-import "../../../styles/flavorDropdown.css";
+import "../../../styles/FlavorDropDown.css";
 
 const FlavorDropDown = ({ flavour, adminAuth }) => {
     const [open, setOpen] = useState(false);

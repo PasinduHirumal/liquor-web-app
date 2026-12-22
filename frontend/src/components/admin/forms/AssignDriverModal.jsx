@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Modal, Button, Form, Checkbox, Select, Row, Col, Spin } from "antd";
 import { axiosInstance } from "../../../lib/axios";
 import toast from "react-hot-toast";
@@ -19,11 +19,7 @@ function AssignDriverModal({ show, handleClose, orderId }) {
         backgroundCheckStatus: "",
     });
 
-    useEffect(() => {
-        if (show) fetchVerifiedDrivers();
-    }, [show, filters]);
-
-    const fetchVerifiedDrivers = async () => {
+    const fetchVerifiedDrivers = useCallback(async () => {
         setDriversLoading(true);
         try {
             const query = {
@@ -38,12 +34,16 @@ function AssignDriverModal({ show, handleClose, orderId }) {
 
             const res = await axiosInstance.get("/drivers/allDrivers", { params: query });
             setDrivers(res.data.data);
-        } catch (err) {
+        } catch {
             toast.error("Error fetching verified drivers");
         } finally {
             setDriversLoading(false);
         }
-    };
+    }, [filters]);
+
+    useEffect(() => {
+        if (show) fetchVerifiedDrivers();
+    }, [show, fetchVerifiedDrivers]);
 
     const handleAssign = async () => {
         if (!driverId.trim()) {
