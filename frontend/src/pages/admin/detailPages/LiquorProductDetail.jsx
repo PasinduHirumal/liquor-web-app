@@ -17,7 +17,7 @@ import FlavorDropDown from "../../../components/admin/buttons/FlavorDropDown";
 import RatingStars from "../../../common/RatingStars";
 import RatingCommentCards from "../../../common/RatingCommentcards";
 import useAdminAuthStore from "../../../stores/adminAuthStore";
-import CartButton from "../../../common/CartButton";
+import WhatsAppButton from "../../../common/WhatsAppButton";
 
 const OriginBadge = styled(Chip)(({ theme, origin }) => ({
     position: "absolute",
@@ -319,9 +319,12 @@ const LiquorProductDetail = () => {
                                 </div>
                             }
                             {!adminAuth && (
-                                <CartButton
-                                    productId={id}
+                                <WhatsAppButton
+                                    product={product}
+                                    productType="liquor"
                                     disabled={!product.is_active || !product.is_in_stock}
+                                    size="md"
+                                    className="mt-2"
                                 />
                             )}
                         </div>

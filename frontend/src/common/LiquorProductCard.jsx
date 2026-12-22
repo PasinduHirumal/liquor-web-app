@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import RatingStars from "./RatingStars";
 import useAdminAuthStore from "../stores/adminAuthStore";
-import CartButton from "./CartButton";
+import WhatsAppButton from "./WhatsAppButton";
 
 const formatPrice = (value) => `Rs: ${Number(value || 0).toFixed(2)}`;
 
@@ -222,8 +222,9 @@ const LiquorProductCard = ({ product, adminOnly = false }) => {
               View Details
             </button>
             {!adminAuth && (
-              <CartButton
-                productId={productId}
+              <WhatsAppButton
+                product={product}
+                productType="liquor"
                 disabled={!product.is_active || !product.is_in_stock}
               />
             )}

@@ -13,7 +13,9 @@ import {
   DirectionsCar as DirectionsCarIcon,
   ArrowDropDown as ArrowDropDownIcon,
 } from "@mui/icons-material";
+import { FaWhatsapp } from "react-icons/fa";
 import SearchModal from "../common/SearchModal";
+import { navigateToWhatsApp } from "../utils/whatsapp";
 import logo from "../assets/logo.png"
 
 const NAV_ITEMS = [
@@ -102,6 +104,18 @@ export default function PublicNavbar() {
     boxShadow: "none",
     "&:hover": {
       backgroundColor: theme.palette.info.dark,
+      boxShadow: "none",
+    },
+  };
+
+  const whatsappButtonSx = {
+    backgroundColor: "#16a34a",
+    color: "#fff",
+    textTransform: "none",
+    fontWeight: 600,
+    boxShadow: "none",
+    "&:hover": {
+      backgroundColor: "#128c7e",
       boxShadow: "none",
     },
   };
@@ -211,6 +225,15 @@ export default function PublicNavbar() {
 
               <Button
                 variant="contained"
+                startIcon={<FaWhatsapp />}
+                onClick={() => navigateToWhatsApp()}
+                sx={whatsappButtonSx}
+              >
+                WhatsApp
+              </Button>
+
+              <Button
+                variant="contained"
                 startIcon={<LoginIcon />}
                 onClick={() => navigate("/login")}
                 sx={loginButtonSx}
@@ -288,6 +311,19 @@ export default function PublicNavbar() {
                   Download Driver App
                 </Button>
               </Box>
+
+              <Button
+                fullWidth
+                variant="contained"
+                startIcon={<FaWhatsapp />}
+                onClick={() => {
+                  closeMobileMenu();
+                  navigateToWhatsApp();
+                }}
+                sx={whatsappButtonSx}
+              >
+                WhatsApp
+              </Button>
 
               <Button
                 fullWidth

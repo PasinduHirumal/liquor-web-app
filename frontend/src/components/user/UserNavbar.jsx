@@ -8,20 +8,23 @@ import {
   Menu as MenuIcon, Close as CloseIcon,
   Logout as LogoutIcon, Search as SearchIcon,
 } from "@mui/icons-material";
+import { FaWhatsapp } from "react-icons/fa";
 import useUserAuthStore from "../../stores/userAuthStore";
 import SearchModal from "../../common/SearchModal";
 import ConfirmLogoutDialog from "../../common/ConfirmLogoutDialog";
+import { navigateToWhatsApp } from "../../utils/whatsapp";
 import logo from "../../assets/logo.png"
 
 const StyledNavLink = styled(NavLink)(({ theme }) => ({
   color: "#fff",
   textDecoration: "none",
-  padding: theme.spacing(1, 2),
+  padding: theme.spacing(1, 1.5),
   borderRadius: theme.shape.borderRadius,
   transition: "0.25s ease",
   display: "inline-flex",
   alignItems: "center",
   fontWeight: 500,
+  whiteSpace: "nowrap",
   "&.active": {
     backgroundColor: "#a30404",
     fontWeight: 700,
@@ -50,7 +53,7 @@ const BrandLink = styled(NavLink)({
 export default function UserNavbar() {
   const navigate = useNavigate();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery("(max-width:1150px)");
 
   const { user, logout } = useUserAuthStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -71,6 +74,18 @@ export default function UserNavbar() {
     ],
     [profileId]
   );
+
+  const whatsappButtonSx = {
+    backgroundColor: "#16a34a",
+    color: "#fff",
+    textTransform: "none",
+    fontWeight: 600,
+    boxShadow: "none",
+    "&:hover": {
+      backgroundColor: "#128c7e",
+      boxShadow: "none",
+    },
+  };
 
   // --- UPDATED: logout with confirmation ---
   const handleLogout = async () => {
@@ -134,12 +149,21 @@ export default function UserNavbar() {
               </IconButton>
             </Box>
           ) : (
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
               {renderLinks()}
 
               <StyledSearchButton onClick={() => setSearchModalOpen(true)}>
                 <SearchIcon />
               </StyledSearchButton>
+
+              <Button
+                variant="contained"
+                startIcon={<FaWhatsapp />}
+                onClick={() => navigateToWhatsApp()}
+                sx={whatsappButtonSx}
+              >
+                WhatsApp
+              </Button>
 
               <Button
                 variant="contained"
@@ -181,10 +205,24 @@ export default function UserNavbar() {
                   display: "flex",
                   flexDirection: "column",
                   gap: 1.5,
+                  overflowY: "auto",
                   boxShadow: "-8px 0 24px rgba(0,0,0,0.25)",
                 }}
               >
                 {renderLinks(true)}
+
+                <Button
+                  fullWidth
+                  variant="contained"
+                  startIcon={<FaWhatsapp />}
+                  onClick={() => {
+                    closeMenu();
+                    navigateToWhatsApp();
+                  }}
+                  sx={whatsappButtonSx}
+                >
+                  WhatsApp
+                </Button>
 
                 <Button
                   fullWidth
