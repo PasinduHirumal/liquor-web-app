@@ -34,6 +34,7 @@ function EditStatusModal({ show, handleClose, orderId }) {
         <Modal
             open={show}
             title="Edit Order Status"
+            zIndex={1400}
             onCancel={handleClose}
             footer={[
                 <Button key="cancel" onClick={handleClose} disabled={loading}>

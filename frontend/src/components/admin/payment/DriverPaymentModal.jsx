@@ -48,6 +48,7 @@ const DriverPaymentModal = ({ visible, onClose, driver, refreshDriverData }) => 
         <Modal
             title="Confirm Payment"
             open={visible}
+            zIndex={1400}
             onOk={confirmPayment}
             confirmLoading={processingPayment}
             onCancel={handleClose}

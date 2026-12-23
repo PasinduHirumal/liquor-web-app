@@ -49,6 +49,7 @@ function CashWithdrawModel({ visible, onClose, onSuccess }) {
         <Modal
             title="Withdraw Cash"
             open={visible}
+            zIndex={1400}
             onOk={handleWithdraw}
             onCancel={onClose}
             okText="Withdraw"

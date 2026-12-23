@@ -53,6 +53,7 @@ const AppInfoEditModal = ({
         <Modal
             title="Edit App Info"
             open={isModalOpen}
+            zIndex={1400}
             onCancel={() => setIsModalOpen(false)}
             onOk={handleModalOk}
             okText="Save"

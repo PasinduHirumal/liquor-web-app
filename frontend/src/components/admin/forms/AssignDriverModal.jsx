@@ -70,6 +70,7 @@ function AssignDriverModal({ show, handleClose, orderId }) {
         <Modal
             open={show}
             title="Assign Driver"
+            zIndex={1400}
             onCancel={handleClose}
             footer={[
                 <Button key="cancel" onClick={handleClose} disabled={loading}>
