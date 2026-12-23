@@ -126,14 +126,14 @@ const VerifyOtpPage = () => {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-50 px-4">
-            <div className="bg-white shadow-lg rounded-xl w-full max-w-md p-6">
+        <div className="flex items-center justify-center min-h-screen bg-gray-50 px-3 py-6">
+            <div className="bg-white shadow-lg rounded-xl w-full max-w-md p-4 sm:p-6">
                 <h2 className="text-xl font-bold text-center text-gray-800">
                     🔐 Email Verification
                 </h2>
-                <p className="text-center text-gray-600 mt-2">
+                <p className="text-center text-gray-600 mt-2 break-words">
                     A verification code has been sent to <br />
-                    <span className="font-semibold">{email}</span>
+                    <span className="font-semibold break-all">{email}</span>
                 </p>
 
                 {loading && !otpSent && (
@@ -159,17 +159,18 @@ const VerifyOtpPage = () => {
                 {otpSent && (
                     <form onSubmit={handleVerify} className="mt-6 space-y-4">
                         {/* OTP boxes */}
-                        <div className="flex justify-center gap-2">
+                        <div className="flex justify-center gap-1.5 sm:gap-2">
                             {otp.map((digit, index) => (
                                 <input
                                     key={index}
                                     ref={(el) => (inputRefs.current[index] = el)}
                                     type="text"
+                                    inputMode="numeric"
                                     maxLength="1"
                                     value={digit}
                                     onChange={(e) => handleChange(e.target.value, index)}
                                     onKeyDown={(e) => handleKeyDown(e, index)}
-                                    className="w-12 h-12 text-center text-lg border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    className="w-10 h-11 sm:w-12 sm:h-12 text-center text-lg border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     disabled={loading}
                                 />
                             ))}

@@ -100,7 +100,7 @@ function OrderDetail() {
 
     if (loading) {
         return (
-            <div className="p-6 bg-white min-h-screen">
+            <div className="p-3 sm:p-6 bg-white min-h-screen">
                 <Skeleton count={12} />
             </div>
         );
@@ -110,16 +110,16 @@ function OrderDetail() {
     if (!order) return <Alert type="warning" message="No order found." />;
 
     return (
-        <div className="p-6 bg-white min-h-screen">
+        <div className="p-3 sm:p-6 bg-white min-h-screen">
             {/* Header */}
-            <Row className="items-center justify-between mb-6">
-                <Col>
-                    <Title level={3} className="!mb-0">
+            <Row gutter={[12, 12]} className="items-center justify-between mb-6">
+                <Col xs={24} md="auto">
+                    <Title level={3} className="!mb-0 text-xl sm:text-2xl">
                         Order Details{" "}
                         <Text type="secondary">#{order.order_number || order.order_id}</Text>
                     </Title>
                 </Col>
-                <Col className="flex justify-end gap-2">
+                <Col xs={24} md="auto" className="flex flex-wrap justify-start md:justify-end gap-2">
                     <Button
                         type="primary"
                         onClick={() => setShowAssignDriverModal(true)}

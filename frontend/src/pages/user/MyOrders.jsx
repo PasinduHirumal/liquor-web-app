@@ -129,13 +129,13 @@ export default function MyOrders() {
     }
 
     return (
-        <div className="container-fluid py-4" style={{ minHeight: "100vh" }}>
-            <div className="container">
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ minHeight: "100vh" }}>
+            <div className="container px-0 px-sm-3">
                 {/* Header */}
-                <div className="d-flex justify-content-between align-items-center mb-4">
+                <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                     <div>
-                        <h1 className="display-5 mb-0">My Orders</h1>
-                        <p className="text-muted mt-2">Track and manage your orders</p>
+                        <h1 className="h2 mb-0">My Orders</h1>
+                        <p className="text-muted mt-1 mb-0">Track and manage your orders</p>
                     </div>
                     <button
                         className="btn btn-outline-primary"
@@ -151,23 +151,22 @@ export default function MyOrders() {
                         {orders.map((order) => (
                             <div key={order.order_id} className="card mb-4 shadow-sm border-0">
                                 <div className="card-header bg-white py-3">
-                                    <div className="row align-items-center">
-                                        <div className="col-md-3">
+                                    <div className="row align-items-center gy-2">
+                                        <div className="col-6 col-md-3">
                                             <small className="text-muted">Order Number</small>
-                                            <h6 className="mb-0 fw-bold">{order.order_number}</h6>
+                                            <h6 className="mb-0 fw-bold text-break">{order.order_number}</h6>
                                         </div>
-                                        <div className="col-md-3">
+                                        <div className="col-6 col-md-3">
                                             <small className="text-muted">Order Date</small>
-                                            <p className="mb-0">{formatDate(order.order_date)}</p>
+                                            <p className="mb-0 small">{formatDate(order.order_date)}</p>
                                         </div>
-                                        <div className="col-md-3">
+                                        <div className="col-6 col-md-3">
                                             <small className="text-muted">Total Amount</small>
                                             <h6 className="mb-0 text-primary fw-bold">{money(order.total_amount)}</h6>
                                         </div>
-                                        <div className="col-md-3 text-md-end">
-                                            <div className="mb-2">
+                                        <div className="col-6 col-md-3 text-md-end">
+                                            <div className="d-flex flex-wrap justify-content-md-end gap-1">
                                                 {getStatusBadge(order.status)}
-                                                {' '}
                                                 {getPaymentStatusBadge(order.payment_status)}
                                             </div>
                                         </div>
@@ -208,7 +207,7 @@ export default function MyOrders() {
                                     </div>
 
                                     {/* Delivery Info */}
-                                    <div className="row mb-3">
+                                    <div className="row gy-2 mb-3">
                                         <div className="col-md-6">
                                             <small className="text-muted">Delivery Address</small>
                                             <p className="mb-0 small">
@@ -256,11 +255,11 @@ export default function MyOrders() {
             {/* Order Details Modal */}
             {showModal && selectedOrder && (
                 <div
-                    className="modal fade show d-block py-5"
+                    className="modal fade show d-block py-3 py-sm-5"
                     style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
                     onClick={closeModal}
                 >
-                    <div className="modal-dialog modal-lg" onClick={(e) => e.stopPropagation()}>
+                    <div className="modal-dialog modal-lg modal-dialog-scrollable" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-content">
                             <div className="modal-header">
                                 <h5 className="modal-title">Order Details - {selectedOrder.order_number}</h5>
@@ -319,7 +318,7 @@ export default function MyOrders() {
                                 {/* Price Breakdown */}
                                 <div className="mb-4">
                                     <h6>Price Breakdown</h6>
-                                    <div className="row">
+                                    <div className="row gy-3">
                                         <div className="col-md-6">
                                             <table className="table table-sm table-borderless">
                                                 <tbody>

@@ -165,7 +165,7 @@ function OrderList() {
     ];
 
     return (
-        <div className="bg-white p-5">
+        <div className="bg-white p-3 p-md-5">
             <div style={{
                 display: "flex",
                 justifyContent: "space-between",
@@ -182,10 +182,10 @@ function OrderList() {
                         </span>
                     )}
                 </h1>
-                <div style={{ display: "flex", gap: "12px" }}>
+                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", width: "100%", maxWidth: 440 }}>
                     <Select
                         placeholder="Filter by status"
-                        style={{ width: 200 }}
+                        style={{ flex: "1 1 180px", minWidth: 160 }}
                         onChange={handleStatusFilterChange}
                         allowClear
                         value={statusFilter}
@@ -199,7 +199,7 @@ function OrderList() {
 
                     <Select
                         placeholder="Filter by driver acceptance"
-                        style={{ width: 200 }}
+                        style={{ flex: "1 1 180px", minWidth: 160 }}
                         onChange={handleDriverAcceptedFilterChange}
                         allowClear
                         value={driverAcceptedFilter}

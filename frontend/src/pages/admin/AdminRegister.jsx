@@ -59,8 +59,8 @@ const AdminRegister = () => {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-white">
-            <div className="card shadow p-4 register-card" style={{ width: "100%", maxWidth: "450px" }}>
+        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-white px-3 py-3">
+            <div className="card shadow p-3 p-sm-4 register-card" style={{ width: "100%", maxWidth: "450px" }}>
                 <h3 className="mb-4 text-center text-primary">📝 Admin Registration</h3>
 
                 <form onSubmit={handleSubmit} autoComplete="on">

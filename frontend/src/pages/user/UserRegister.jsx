@@ -112,9 +112,9 @@ const UserRegister = () => {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-white px-3">
+        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-white px-3 py-3">
             <div
-                className="card shadow p-4 my-5"
+                className="card shadow p-3 p-sm-4 my-3 my-sm-5"
                 style={{ width: "100%", maxWidth: "520px", borderRadius: "16px" }}
             >
                 <h3 className="mb-4 text-center text-primary">📝 User Registration</h3>

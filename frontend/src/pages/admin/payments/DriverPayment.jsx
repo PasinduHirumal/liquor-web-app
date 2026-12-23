@@ -166,9 +166,9 @@ function DriverPayment() {
     ];
 
     return (
-        <div style={{ padding: "0 24px 24px 24px" }} className="bg-white">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                <Title level={3}>Driver Payments</Title>
+        <div className="bg-white px-3 px-sm-4 pb-4">
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <Title level={3} className="!mb-0">Driver Payments</Title>
                 <Button
                     type="primary"
                     icon={<ReloadOutlined />}

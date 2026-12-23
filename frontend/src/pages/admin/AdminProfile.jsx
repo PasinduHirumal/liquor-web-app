@@ -83,10 +83,10 @@ const AdminProfile = () => {
     }
 
     return (
-        <div className="mx-auto py-6 px-4 bg-gray-50 min-h-[80vh]">
+        <div className="mx-auto py-4 sm:py-6 px-3 sm:px-4 bg-gray-50 min-h-[80vh]">
             <Card className="shadow-lg rounded-2xl">
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row items-center gap-6 p-6 border-b bg-white rounded-t-2xl">
+                <div className="flex flex-col md:flex-row items-center gap-4 sm:gap-6 p-4 sm:p-6 border-b bg-white rounded-t-2xl">
                     <div className="flex items-center justify-center w-28 h-28 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-500 text-white">
                         <FaUserCircle size={80} />
                     </div>
@@ -117,19 +117,19 @@ const AdminProfile = () => {
                     {/* Personal Info */}
                     <Card size="small" title="Personal Information" className="shadow-sm rounded-xl">
                         <div className="space-y-3">
-                            <div className="flex items-center gap-2 justify-between">
+                            <div className="flex flex-wrap items-center gap-2 justify-between">
                                 <Text strong>Admin ID:</Text>
-                                <Text code>{admin.id}</Text>
+                                <Text code className="break-all">{admin.id}</Text>
                             </div>
-                            <div className="flex items-center gap-2 justify-between">
+                            <div className="flex flex-wrap items-center gap-2 justify-between">
                                 <Text strong>Email:</Text>
-                                <Text>{admin.email || "N/A"}</Text>
+                                <Text className="break-all">{admin.email || "N/A"}</Text>
                             </div>
-                            <div className="flex items-center gap-2 justify-between">
+                            <div className="flex flex-wrap items-center gap-2 justify-between">
                                 <Text strong>Phone:</Text>
                                 <Text>{admin.phone || "N/A"}</Text>
                             </div>
-                            <div className="flex items-center gap-2 justify-between">
+                            <div className="flex flex-wrap items-center gap-2 justify-between">
                                 <Text strong>Date of Birth:</Text>
                                 <Text>{formatDate(admin.dateOfBirth)}</Text>
                             </div>
@@ -139,19 +139,19 @@ const AdminProfile = () => {
                     {/* Account Info */}
                     <Card size="small" title="Account Information" className="shadow-sm rounded-xl">
                         <div className="space-y-3">
-                            <div className="flex justify-between">
+                            <div className="flex flex-wrap justify-between gap-2">
                                 <Text strong>Status:</Text>
                                 {admin.isActive ? <Tag color="success">Active</Tag> : <Tag color="default">Inactive</Tag>}
                             </div>
-                            <div className="flex justify-between">
+                            <div className="flex flex-wrap justify-between gap-2">
                                 <Text strong>Admin Approval:</Text>
                                 {admin.isAdminAccepted ? <Tag color="success">Approved</Tag> : <Tag color="warning">Pending</Tag>}
                             </div>
-                            <div className="flex justify-between">
+                            <div className="flex flex-wrap justify-between gap-2">
                                 <Text strong>Email Verified:</Text>
                                 {admin.isAccountVerified ? <Tag color="success">Verified</Tag> : <Tag color="warning">Unverified</Tag>}
                             </div>
-                            <div className="flex justify-between items-center">
+                            <div className="flex flex-wrap justify-between gap-2 items-center">
                                 <Text strong>Warehouse:</Text>
                                 <Text>{admin.where_house_id?.name || "N/A"}</Text>
                             </div>

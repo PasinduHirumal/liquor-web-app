@@ -49,7 +49,7 @@ function FinanceSummary() {
     const data = summary?.data || {};
 
     return (
-        <div className="p-6">
+        <div className="p-3 sm:p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
                 <div className="flex flex-col">
                     <Title level={3} className="mb-1">Finance Summary</Title>
@@ -95,7 +95,7 @@ function FinanceSummary() {
                         <Panel
                             key="1"
                             header={
-                                <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 12px', width: '100%' }}>
                                     <span>Income</span>
                                     <span style={{ fontWeight: 'bold', color: '#3f8600' }}>
                                         Rs: {data.total_income?.toFixed(2)}
@@ -149,7 +149,7 @@ function FinanceSummary() {
                         <Panel
                             key="1"
                             header={
-                                <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 12px', width: '100%' }}>
                                     <span>Available</span>
                                     <span style={{ fontWeight: 'bold', color: '#3f8600' }}>
                                         Rs: {data.available_balance?.toFixed(2)}
@@ -196,7 +196,7 @@ function FinanceSummary() {
                         <Panel
                             key="1"
                             header={
-                                <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 12px', width: '100%' }}>
                                     <span>Withdrawable</span>
                                     <span style={{ fontWeight: 'bold', color: '#3f8600' }}>
                                         Rs: {data.amount_can_withdraw?.toFixed(2)}

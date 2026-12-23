@@ -86,7 +86,7 @@ const CategoryProducts = () => {
     // Category fetch error
     if (errorCategory) {
         return (
-            <div className="pt-5 text-center text-danger" style={{ backgroundColor: "#010524ff", minHeight: "100vh", paddingTop: "20vh" }}>
+            <div className="px-3 text-center text-danger" style={{ backgroundColor: "#010524ff", minHeight: "100vh", paddingTop: "20vh" }}>
                 <p>{errorCategory}</p>
                 <button className="btn btn-warning" onClick={() => navigate("/")}>
                     Browse All Products
@@ -96,8 +96,8 @@ const CategoryProducts = () => {
     }
 
     return (
-        <div className="container-fluid py-4" style={{ backgroundColor: "#010524ff", minHeight: "100vh" }}>
-            <div className="d-flex align-items-center mb-4 gap-4">
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#010524ff", minHeight: "100vh" }}>
+            <div className="d-flex align-items-center flex-wrap mb-4 gap-3">
                 <button
                     className="btn btn-outline-light btn-sm"
                     onClick={() => navigate(-1)}
@@ -125,7 +125,7 @@ const CategoryProducts = () => {
                     </div>
                 </div>
             ) : (
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {products.length > 0 ? (
                         products.map((product) => (
                             <LiquorProductCard

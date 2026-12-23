@@ -133,13 +133,12 @@ const LiquorList = () => {
     };
 
     return (
-        <div className="container-fluid py-4" style={{ backgroundColor: "#010524ff" }}>
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#010524ff" }}>
             <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                <h2 className="text-white">Manage Liquors</h2>
-                <div>
+                <h2 className="text-white mb-0">Manage Liquors</h2>
+                <div className="d-flex flex-wrap gap-2">
                     <Button
                         variant="secondary"
-                        className="me-2"
                         onClick={handleToggleActive}
                         disabled={toggleLoading}
                     >
@@ -260,7 +259,7 @@ const LiquorList = () => {
 
             {/* Products */}
             {!loading && !isSearching && !error && (
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {products.length > 0 ? (
                         products.map((product) => (
                             <LiquorProductCard
@@ -287,7 +286,7 @@ const LiquorList = () => {
                 onHide={() => setShowCreateModal(false)}
                 size="lg"
                 centered
-                className="mt-5 pb-5"
+                scrollable
             >
                 <Modal.Header closeButton>
                     <Modal.Title>Create New Product</Modal.Title>

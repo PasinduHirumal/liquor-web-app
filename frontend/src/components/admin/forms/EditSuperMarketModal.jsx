@@ -242,12 +242,13 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
         <Modal
             title="Edit Supermarket"
             open={open}
+            zIndex={1400}
             onCancel={handleCancel}
             footer={null}
             destroyOnClose
             maskClosable={false}
-            width={900}
-            bodyStyle={{ maxHeight: '70vh', overflowY: 'auto', padding: '24px' }}
+            width="min(900px, 95vw)"
+            bodyStyle={{ maxHeight: '75vh', overflowY: 'auto', padding: '16px' }}
             afterClose={() => {
                 setMapReady(false);
                 setMarker(null);
@@ -260,7 +261,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                 scrollToFirstError
             >
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             label="Name"
                             name="superMarket_Name"
@@ -269,7 +270,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                             <Input placeholder="Enter supermarket name" />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             label="Country"
                             name="country"
@@ -293,7 +294,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                 </Form.Item>
 
                 <Row gutter={16}>
-                    <Col span={8}>
+                    <Col xs={24} sm={8}>
                         <Form.Item
                             label="City"
                             name="city"
@@ -302,7 +303,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                             <Input placeholder="Enter city" />
                         </Form.Item>
                     </Col>
-                    <Col span={8}>
+                    <Col xs={24} sm={8}>
                         <Form.Item
                             label="State"
                             name="state"
@@ -311,7 +312,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                             <Input placeholder="Enter state" />
                         </Form.Item>
                     </Col>
-                    <Col span={8}>
+                    <Col xs={24} sm={8}>
                         <Form.Item
                             label="Postal Code"
                             name="postalCode"
@@ -337,7 +338,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                         <Form.Item label="Pick Location on Map">
                             <div
                                 style={{
-                                    height: '400px',
+                                    height: 'clamp(240px, 40vh, 400px)',
                                     width: '100%',
                                     borderRadius: '8px',
                                     overflow: 'hidden',
@@ -417,7 +418,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
 
                 {/* Latitude / Longitude */}
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             label="Latitude"
                             name="lat"
@@ -438,7 +439,7 @@ function EditSuperMarketModal({ open, onClose, marketData, onSuccess }) {
                             />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             label="Longitude"
                             name="lng"

@@ -54,9 +54,9 @@ function ManageBanner() {
     }, [fetchBanners]);
 
     return (
-        <div className="bg-white p-6 rounded-0 shadow-sm">
+        <div className="bg-white p-3 sm:p-6 rounded-0 shadow-sm">
             {/* Header */}
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <Title level={3} className="!mb-0">Manage Banners</Title>
                 <Button
                     type="primary"
@@ -67,12 +67,12 @@ function ManageBanner() {
             </div>
 
             {/* Filters */}
-            <div className="flex flex-wrap gap-4 mb-6">
+            <div className="flex flex-wrap gap-3 sm:gap-4 mb-6">
                 <Select
                     value={isActiveFilter}
                     onChange={(value) => setIsActiveFilter(value)}
                     placeholder="Filter by Status"
-                    className="w-40"
+                    className="w-full sm:w-44"
                     allowClear
                 >
                     <Option value="true">Active</Option>
@@ -83,7 +83,7 @@ function ManageBanner() {
                     value={isLiquorFilter}
                     onChange={(value) => setIsLiquorFilter(value)}
                     placeholder="Filter by Type"
-                    className="w-40"
+                    className="w-full sm:w-44"
                     allowClear
                 >
                     <Option value="true">Liquor</Option>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useMemo } from "react";
+import { FaTimes } from "react-icons/fa";
 import { axiosInstance } from "../lib/axios";
 import OtherProductCard from "../common/OtherProductCard";
 import debounce from "lodash/debounce";
@@ -119,13 +120,13 @@ const OtherProductAll = () => {
     const clearSearch = () => setSearchTerm("");
 
     return (
-        <div className="container-fluid py-4" style={{ backgroundColor: "#010524ff", minHeight: "100vh" }}>
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#010524ff", minHeight: "100vh" }}>
             <div className="mb-4">
-                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+                <div className="d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 mb-3">
                     <h2 className="mb-0 text-white">Grocery Items</h2>
 
                     {/* Search Bar */}
-                    <div className="mt-2 mt-md-0" style={{ maxWidth: "300px", flex: "1 1 auto" }}>
+                    <div style={{ width: "100%", maxWidth: "320px" }}>
                         <div className="input-group">
                             <input
                                 type="text"
@@ -141,12 +142,13 @@ const OtherProductAll = () => {
                             />
                             {searchTerm && (
                                 <button
-                                    className="btn btn-outline-secondary"
+                                    className="btn btn-light border"
                                     type="button"
+                                    aria-label="Clear search"
                                     onClick={clearSearch}
-                                    style={{ borderColor: "#1c1f2b", color: "#fff" }}
+                                    style={{ borderColor: "#1c1f2b", color: "#111827" }}
                                 >
-                                    <i className="fas fa-times"></i>
+                                    <FaTimes />
                                 </button>
                             )}
                         </div>
@@ -232,7 +234,7 @@ const OtherProductAll = () => {
             ) : error ? (
                 <div className="alert alert-danger" role="alert">{error}</div>
             ) : (
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {products.length > 0 ? (
                         products.map((product) => <OtherProductCard key={product.product_id} product={product} />)
                     ) : (

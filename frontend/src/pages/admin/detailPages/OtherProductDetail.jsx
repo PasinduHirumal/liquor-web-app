@@ -21,15 +21,21 @@ import CartButton from "../../../common/CartButton";
 
 const OriginBadge = styled(Chip)(() => ({
     position: "absolute",
-    top: "16px",
-    right: "16px",
+    top: "12px",
+    right: "12px",
+    maxWidth: "calc(100% - 24px)",
+    height: "auto",
     zIndex: 2,
     fontWeight: "bold",
-    color: "black",
+    fontSize: "clamp(0.75rem, 1.6vw, 0.875rem)",
+    color: "#0b2e13",
     backgroundColor: "#1ceb23ff",
-    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.2)",
     "& .MuiChip-label": {
-        padding: "0 8px",
+        padding: "5px 10px",
+        whiteSpace: "normal",
+        lineHeight: 1.25,
+        textAlign: "center",
     },
 }));
 

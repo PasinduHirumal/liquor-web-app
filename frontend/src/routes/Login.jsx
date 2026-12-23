@@ -18,11 +18,11 @@ const Login = () => {
 
     return (
         <>
-            <div className="d-flex flex-column align-items-center justify-content-center bg-white">
-                <h3 className="mt-3 m-0 p-0 text-center fw-semibold" style={{ letterSpacing: '0.05em' }}>
+            <div className="d-flex flex-column align-items-center justify-content-center min-vh-100 bg-white px-2 px-sm-3 py-4">
+                <h3 className="mt-2 m-0 p-0 text-center fw-semibold" style={{ letterSpacing: '0.05em' }}>
                     Sign In
                 </h3>
-                <div className="card border-0 p-4" style={{ minWidth: '350px', maxWidth: '450px', width: '100%' }}>
+                <div className="card border-0 p-2 p-sm-4" style={{ maxWidth: '460px', width: '100%' }}>
                     <div className="btn-group w-100 gap-1 mb-4" role="group" aria-label="Login Toggle">
                         
                         <button

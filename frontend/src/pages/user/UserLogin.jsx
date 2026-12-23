@@ -95,7 +95,7 @@ const UserLogin = () => {
     };
 
     return (
-        <div className="card p-4 shadow login-card">
+        <div className="card p-3 p-sm-4 shadow login-card">
             <h3 className="mb-4 text-center text-primary">👤 User Login</h3>
 
             <div className="d-flex justify-content-center mb-3">
@@ -181,7 +181,7 @@ const UserLogin = () => {
                     </div>
                 </div>
 
-                <div className="mt-2 mb-4 d-flex justify-content-between align-items-center">
+                <div className="mt-2 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <span className="text-secondary">Forgot password?</span>
                     <button
                         type="button"

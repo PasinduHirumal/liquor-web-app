@@ -158,8 +158,8 @@ const FinanceReport = () => {
   ];
 
   return (
-    <div style={{ padding: "20px" }}>
-      <Title level={2} style={{ color: "#fff" }}>
+    <div className="p-3 sm:p-5">
+      <Title level={2} className="!text-xl sm:!text-2xl" style={{ color: "#fff" }}>
         <DollarOutlined /> Finance Report
       </Title>
 
@@ -315,9 +315,10 @@ const FinanceReport = () => {
         open={modalVisible}
         onCancel={() => setModalVisible(false)}
         footer={null}
-        width="90%"
-        style={{ top: 70 }}
+        width="min(1000px, 95vw)"
+        style={{ top: 24 }}
         bodyStyle={{ overflowX: "auto" }}
+        zIndex={1400}
       >
         {selectedOrder && (
           <div style={{ overflowX: "auto" }}>

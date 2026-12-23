@@ -214,12 +214,12 @@ const ManageCategory = () => {
 
     return (
         <ThemeProvider theme={theme}>
-            <Container maxWidth="lg" sx={{ pt: 4, pb: 4, backgroundColor: 'white', p: 4, borderRadius: 2 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
-                    <Typography variant="h4" fontWeight="bold">
+            <Container maxWidth="lg" sx={{ py: { xs: 2, sm: 4 }, px: { xs: 2, sm: 4 }, backgroundColor: 'white', borderRadius: 2 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 2, mb: 4 }}>
+                    <Typography variant="h4" fontWeight="bold" sx={{ fontSize: { xs: '1.5rem', sm: '2rem' } }}>
                         Manage Categories
                     </Typography>
-                    <Box sx={{ display: 'flex', gap: 2 }}>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
                         <ClearCategoriesButton
                             onClearComplete={handleClearComplete}
                             disabled={loading}
@@ -235,8 +235,8 @@ const ManageCategory = () => {
                 </Box>
 
                 {/* Filters */}
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                    <FormControl size="small" sx={{ minWidth: 200 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 2, mb: 2 }}>
+                    <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 200 } }}>
                         <InputLabel id="filter-status-label">Filter By Status</InputLabel>
                         <Select
                             labelId="filter-status-label"
@@ -251,7 +251,7 @@ const ManageCategory = () => {
                             <MenuItem value="false">Inactive</MenuItem>
                         </Select>
                     </FormControl>
-                    <FormControl size="small" sx={{ minWidth: 200 }}>
+                    <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 200 } }}>
                         <InputLabel id="filter-type-label">Filter By Type</InputLabel>
                         <Select
                             labelId="filter-type-label"
@@ -269,7 +269,7 @@ const ManageCategory = () => {
                 </Box>
 
                 {/* Category List */}
-                <Paper elevation={3} sx={{ p: 3 }}>
+                <Paper elevation={3} sx={{ p: { xs: 1.5, sm: 3 } }}>
                     <Typography variant="h6" gutterBottom>
                         Categories List
                     </Typography>
@@ -433,7 +433,7 @@ const ManageCategory = () => {
                                         />
                                     }
                                     label="Liquor Category"
-                                    sx={{ ml: 2 }}
+                                    sx={{ ml: { xs: 0, sm: 2 } }}
                                 />
                             </Grid>
                         </Grid>
@@ -524,7 +524,7 @@ const ManageCategory = () => {
                                         />
                                     }
                                     label="Liquor Category"
-                                    sx={{ ml: 2 }}
+                                    sx={{ ml: { xs: 0, sm: 2 } }}
                                 />
                             </Grid>
                         </Grid>

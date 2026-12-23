@@ -77,7 +77,7 @@ const PricingInventorySection = ({ formData, handleInputChange, isSubmitting }) 
                                 variant="outline-secondary"
                                 id="dropdown-supermarket"
                                 disabled={isSubmitting || loading}
-                                className="w-100 text-start"
+                                className="w-100 text-start text-truncate"
                             >
                                 {selectedMarket
                                     ? `${selectedMarket.superMarket_name} (${selectedMarket.streetAddress})`
@@ -120,7 +120,7 @@ const PricingInventorySection = ({ formData, handleInputChange, isSubmitting }) 
 
                 {/* Pricing Inputs */}
                 <Row className="g-2 mb-3">
-                    <Col>
+                    <Col xs={12} sm={6}>
                         <FloatingLabel controlId="cost_price" label="Cost Price">
                             <Form.Control
                                 type="number"
@@ -133,7 +133,7 @@ const PricingInventorySection = ({ formData, handleInputChange, isSubmitting }) 
                             />
                         </FloatingLabel>
                     </Col>
-                    <Col>
+                    <Col xs={12} sm={6}>
                         <FloatingLabel controlId="marked_price" label="Marked Price">
                             <Form.Control
                                 type="number"
@@ -150,7 +150,7 @@ const PricingInventorySection = ({ formData, handleInputChange, isSubmitting }) 
 
                 {/* Discount & Stock */}
                 <Row className="g-2 mb-3">
-                    <Col>
+                    <Col xs={12} sm={6}>
                         <FloatingLabel controlId="discount_percentage" label="Discount %">
                             <Form.Control
                                 type="number"
@@ -163,7 +163,7 @@ const PricingInventorySection = ({ formData, handleInputChange, isSubmitting }) 
                             />
                         </FloatingLabel>
                     </Col>
-                    <Col>
+                    <Col xs={12} sm={6}>
                         <FloatingLabel controlId="stock_quantity" label="Stock Quantity">
                             <Form.Control
                                 type="number"

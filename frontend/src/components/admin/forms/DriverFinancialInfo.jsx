@@ -85,8 +85,8 @@ function DriverFinancialInfo() {
     if (loading) return <p className="text-center pt-4 bg-white">Loading...</p>;
 
     return (
-        <div className="container py-5 ">
-            <div className="driver-financial-container shadow-sm p-4 rounded bg-white">
+        <div className="container py-4 py-md-5">
+            <div className="driver-financial-container shadow-sm p-3 p-sm-4 rounded bg-white">
                 <h2 className="mb-4 text-center text-primary">Driver Financial Information</h2>
 
                 <form onSubmit={handleSubmit} className="row g-4">
@@ -128,7 +128,7 @@ function DriverFinancialInfo() {
                         </select>
                     </div>
 
-                    <div className="form-footer mt-4 d-flex justify-content-end gap-2">
+                    <div className="col-12 form-footer mt-4 d-flex flex-wrap justify-content-end gap-2">
                         <button
                             type="button"
                             onClick={() => navigate(-1)}

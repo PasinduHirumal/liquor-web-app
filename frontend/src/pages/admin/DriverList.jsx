@@ -270,7 +270,7 @@ const DriverList = () => {
         <div className="container-fluid pt-3 bg-white">
             <Card
                 title={
-                    <Row justify="space-between" align="middle">
+                    <Row gutter={[12, 12]} justify="space-between" align="middle">
                         <Col>
                             <Title level={4} style={{ margin: 0 }}>Driver Management</Title>
                             <Text type="secondary">Total: {pagination.total} drivers</Text>
@@ -288,7 +288,7 @@ const DriverList = () => {
                 }
             >
                 <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
-                    <Col span={6}>
+                    <Col xs={24} sm={12} md={6}>
                         <Select
                             placeholder="Active Status"
                             style={{ width: '100%' }}
@@ -300,7 +300,7 @@ const DriverList = () => {
                             <Option value="false">Inactive</Option>
                         </Select>
                     </Col>
-                    <Col span={6}>
+                    <Col xs={24} sm={12} md={6}>
                         <Select
                             placeholder="Availability"
                             style={{ width: '100%' }}
@@ -312,7 +312,7 @@ const DriverList = () => {
                             <Option value="false">Unavailable</Option>
                         </Select>
                     </Col>
-                    <Col span={6}>
+                    <Col xs={24} sm={12} md={6}>
                         <Select
                             placeholder="Online Status"
                             style={{ width: '100%' }}
@@ -324,7 +324,7 @@ const DriverList = () => {
                             <Option value="false">Offline</Option>
                         </Select>
                     </Col>
-                    <Col span={6}>
+                    <Col xs={24} sm={12} md={6}>
                         <Select
                             placeholder="Document Status"
                             style={{ width: '100%' }}
@@ -340,7 +340,7 @@ const DriverList = () => {
 
                 <Row justify="end" style={{ marginBottom: 16 }}>
                     <Col>
-                        <Space>
+                        <Space wrap>
                             <Button
                                 type="primary"
                                 icon={<FilterOutlined />}

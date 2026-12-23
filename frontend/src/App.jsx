@@ -38,7 +38,7 @@ function App() {
   }, [adminCheckAuth, userCheckAuth]);
 
   return (
-    <div style={{ backgroundColor: "#010524ff" }}>
+    <div style={{ backgroundColor: "#010524ff", overflowX: "clip", minHeight: "100vh" }}>
       <Router>
         <ToastProvider />
         <ScrollToTop />

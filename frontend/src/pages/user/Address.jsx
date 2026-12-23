@@ -232,15 +232,15 @@ const Address = () => {
 
     /* ---------------- UI ---------------- */
     return (
-        <div className="container-fluid mt-4 min-h-screen">
+        <div className="container-fluid px-3 px-md-4 py-4 min-h-screen">
             <div className="row justify-content-center">
                 <div className="col-lg-10">
                     <div className="card shadow">
 
                         {/* HEADER */}
-                        <div className="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                        <div className="card-header bg-primary text-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <h4 className="mb-0">My Addresses</h4>
-                            <div className="d-flex gap-2">
+                            <div className="d-flex flex-wrap gap-2">
                                 {addresses.length > 0 && (
                                     <ClearAddressesButton
                                         onSuccess={fetchAddresses}
@@ -312,14 +312,14 @@ const Address = () => {
                                             <div key={address.id} className="col-md-6">
                                                 <div className={`card border-${address.isActive ? "success" : "secondary"} h-100`}>
                                                     <div className="card-body">
-                                                        <div className="d-flex justify-content-between align-items-start mb-2">
-                                                            <h5 className="mb-0">
+                                                        <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                                            <h5 className="mb-0 text-break">
                                                                 {address.fullName && (
                                                                     <span className="me-2">{address.fullName}</span>
                                                                 )}
                                                                 {address.city}, {address.state}
                                                             </h5>
-                                                            <div>
+                                                            <div className="d-flex flex-wrap gap-1">
                                                                 {address.isDefault && (
                                                                     <span className="badge bg-info me-1">
                                                                         Default
@@ -375,7 +375,7 @@ const Address = () => {
                                                         </small>
                                                     </div>
 
-                                                    <div className="card-footer d-flex justify-content-end gap-2">
+                                                    <div className="card-footer d-flex flex-wrap justify-content-end gap-2">
                                                         <SetActiveButton
                                                             addressId={address.id}
                                                             isActive={address.isActive}

@@ -185,3 +185,17 @@
         transform: rotate(360deg);
     }
 }
+
+@media (max-width: 576px) {
+    .document-form-container {
+        padding: 1.25rem 1rem;
+    }
+
+    .document-form-actions {
+        flex-direction: column;
+    }
+
+    .document-form-button {
+        width: 100%;
+    }
+}

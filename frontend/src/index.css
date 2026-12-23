@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 /* Register */
 .register-container {
     min-height: 100vh;
@@ -32,4 +38,31 @@
     min-width: 100px;
     transition: all 0.2s ease-in-out;
     border-radius: 30px !important;
+}
+
+@media (max-width: 400px) {
+    .btn-group .btn {
+        min-width: 0;
+        padding-inline: 0.65rem;
+        font-size: 0.875rem;
+    }
+}
+
+.product-hover-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+@media (hover: hover) {
+    .product-hover-card:hover {
+        transform: scale(1.02);
+    }
+}
+
+/* Keep Bootstrap modals above the fixed MUI AppBar (z-index: 1100) */
+.modal-backdrop {
+    z-index: 1350 !important;
+}
+
+.modal {
+    z-index: 1360 !important;
 }

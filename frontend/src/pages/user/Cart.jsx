@@ -162,7 +162,7 @@ export default function Cart() {
 
     return (
         <div
-            className="container-fluid py-4"
+            className="container-fluid px-3 px-md-4 py-4"
             style={{ minHeight: "100vh", color: "#fff", backgroundColor: "#0b0d17" }}
         >
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
@@ -171,7 +171,7 @@ export default function Cart() {
                     <p className="mb-0 text-secondary">{items.length} item(s)</p>
                 </div>
 
-                <div className="d-flex gap-2">
+                <div className="d-flex flex-wrap gap-2">
                     {/* Clear Cart Button - Only show if cart has items */}
                     {items.length > 0 && (
                         <ClearCartButton
@@ -279,6 +279,7 @@ export default function Cart() {
                                                 <div className="col-4 col-md-1 text-end">
                                                     <button
                                                         className="btn btn-sm btn-outline-danger"
+                                                        aria-label="Remove item"
                                                         onClick={() => removeItem(cartItemId)}
                                                         disabled={actionId === cartItemId}
                                                     >
@@ -303,7 +304,7 @@ export default function Cart() {
 
                                 {/* Address Selection Section */}
                                 <div className="mb-4">
-                                    <div className="d-flex justify-content-between align-items-center mb-2">
+                                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                                         <label className="form-label text-secondary mb-0">
                                             <strong>Delivery Address</strong>
                                         </label>

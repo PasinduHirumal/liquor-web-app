@@ -18,11 +18,11 @@ const Register = () => {
 
   return (
     <>
-      <div className="d-flex flex-column min-h-screen align-items-center justify-content-center bg-white">
+      <div className="d-flex flex-column min-h-screen align-items-center justify-content-center bg-white px-2 px-sm-3 py-4">
 
         <div
-          className="card border-0 p-4"
-          style={{ minWidth: '350px', maxWidth: '500px', width: '100%' }}
+          className="card border-0 p-2 p-sm-4"
+          style={{ maxWidth: '520px', width: '100%' }}
         >
           {/* Toggle Buttons */}
           <div className="btn-group w-100 gap-1 mb-4" role="group" aria-label="Register Toggle">

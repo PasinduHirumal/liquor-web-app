@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import {
     Card, Table, Spin, Alert, Statistic, Row, Col, Typography,
-    Tag, Button, Modal, Tabs, Badge
+    Tag, Button, Modal, Tabs, Badge, Space
 } from "antd";
 import ShoppingOutlined from "@ant-design/icons/es/icons/ShoppingOutlined";
 import EyeOutlined from "@ant-design/icons/es/icons/EyeOutlined";
@@ -210,31 +210,32 @@ const OrderReport = () => {
     const { warehouse_report, supermarket_report } = reportData;
 
     return (
-        <div style={{ padding: "20px" }}>
-            <Row justify="space-between" align="middle" style={{ marginBottom: "20px" }}>
+        <div className="p-3 sm:p-5">
+            <Row gutter={[12, 12]} justify="space-between" align="middle" style={{ marginBottom: "20px" }}>
                 <Col>
-                    <Title level={2} style={{ color: "#fff", marginBottom: 0 }}>
+                    <Title level={2} className="!text-xl sm:!text-2xl" style={{ color: "#fff", marginBottom: 0 }}>
                         <ShoppingOutlined /> Order Report
                     </Title>
                 </Col>
                 <Col>
-                    <Button
-                        type="primary"
-                        icon={<ReloadOutlined />}
-                        onClick={fetchReport}
-                        style={{ marginRight: 8 }}
-                    >
-                        Refresh
-                    </Button>
-                    {/* ✅ Added Download PDF button */}
-                    <Button
-                        type="default"
-                        icon={<FilePdfOutlined />}
-                        loading={downloading}
-                        onClick={downloadPDF}
-                    >
-                        Download PDF
-                    </Button>
+                    <Space wrap>
+                        <Button
+                            type="primary"
+                            icon={<ReloadOutlined />}
+                            onClick={fetchReport}
+                        >
+                            Refresh
+                        </Button>
+                        {/* ✅ Added Download PDF button */}
+                        <Button
+                            type="default"
+                            icon={<FilePdfOutlined />}
+                            loading={downloading}
+                            onClick={downloadPDF}
+                        >
+                            Download PDF
+                        </Button>
+                    </Space>
                 </Col>
             </Row>
 
@@ -310,7 +311,8 @@ const OrderReport = () => {
                 open={warehouseModalVisible}
                 onCancel={() => setWarehouseModalVisible(false)}
                 footer={null}
-                width="70%"
+                width="min(700px, 95vw)"
+                zIndex={1400}
             >
                 {selectedWarehouse && (
                     <div>
@@ -361,7 +363,8 @@ const OrderReport = () => {
                 open={supermarketModalVisible}
                 onCancel={() => setSupermarketModalVisible(false)}
                 footer={null}
-                width="70%"
+                width="min(700px, 95vw)"
+                zIndex={1400}
             >
                 {selectedSupermarket && (
                     <div>

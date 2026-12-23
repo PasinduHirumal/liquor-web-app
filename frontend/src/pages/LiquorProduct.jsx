@@ -65,17 +65,17 @@ const LiquorProduct = () => {
   }
 
   return (
-    <div className="container-fluid py-4" style={{ backgroundColor: "#010524ff" }}>
-      <div className="d-flex justify-content-between align-items-center mb-3">
+    <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#010524ff" }}>
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h2 className="mb-0 text-white">Liquor Products</h2>
         {filteredProducts.length > 6 && (
-          <button className="btn btn-outline-light" onClick={() => navigate("/liquor-all")}>
+          <button className="btn btn-outline-light btn-sm btn-md-normal" onClick={() => navigate("/liquor-all")}>
             View All
           </button>
         )}
       </div>
 
-      <div className="row g-4">
+      <div className="row g-3 g-md-4">
         {visibleProducts.length > 0 ? (
           visibleProducts.map((product) => (
             <LiquorProductCard key={product.product_id} product={product} />

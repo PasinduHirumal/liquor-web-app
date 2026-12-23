@@ -32,16 +32,16 @@ const BannerCarousel = () => {
   }, []);
 
   const settings = {
-    dots: true,
-    infinite: true,
+    dots: banners.length > 1,
+    infinite: banners.length > 1,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    autoplay: true,
+    autoplay: banners.length > 1,
     autoplaySpeed: 7000,
-    arrows: true,
+    arrows: banners.length > 1,
     pauseOnHover: false,
-    adaptiveHeight: true
+    adaptiveHeight: false
   };
 
   if (loading) {
@@ -71,6 +71,7 @@ const BannerCarousel = () => {
                   {banner.description}
                 </p>
                 <button
+                  type="button"
                   className="banner-carousel__cta"
                   onClick={() => window.scrollTo({ top: 550, behavior: "smooth" })}
                 >

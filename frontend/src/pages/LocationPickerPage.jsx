@@ -201,10 +201,10 @@ export default function LocationPickerPage() {
     };
 
     return (
-        <div className="container-fluid py-4 text-white" style={{ minHeight: "100vh", backgroundColor: "#0b0d17" }}>
+        <div className="container-fluid px-3 px-md-4 py-4 text-white" style={{ minHeight: "100vh", backgroundColor: "#0b0d17" }}>
             <div className="row justify-content-center">
                 <div className="col-12">
-                    <div className="d-flex justify-content-between align-items-center mb-4">
+                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                         <h2 className="mb-0">Pick Delivery Location</h2>
                         <button className="btn btn-outline-light" onClick={handleBack}>
                             Back
@@ -227,7 +227,7 @@ export default function LocationPickerPage() {
                                     <MapContainer
                                         center={marker || defaultCenter}
                                         zoom={13}
-                                        style={{ height: "500px", width: "100%", borderRadius: "8px" }}
+                                        style={{ height: "clamp(280px, 50vh, 500px)", width: "100%", borderRadius: "8px" }}
                                     >
                                         <TileLayer
                                             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -410,7 +410,7 @@ export default function LocationPickerPage() {
                                             </div>
                                         </div>
 
-                                        <div className="d-flex gap-2">
+                                        <div className="d-flex flex-wrap gap-2">
                                             <button
                                                 type="submit"
                                                 className="btn btn-warning flex-grow-1"

@@ -182,31 +182,31 @@ const UserProfile = () => {
                             </div>
 
                             {/* Body */}
-                            <div className="card-body p-4 p-md-5">
+                            <div className="card-body p-3 p-sm-4 p-md-5">
                                 <div className="row g-4">
                                     <div className="col-md-6">
                                         <div className="card border-0 shadow-sm rounded-4 h-100">
-                                            <div className="card-body p-4">
+                                            <div className="card-body p-3 p-sm-4">
                                                 <h5 className="fw-bold mb-4 text-primary">
                                                     <i className="bi bi-person-lines-fill me-2"></i>
                                                     Personal Information
                                                 </h5>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">Name</span>
-                                                    <span className="fw-semibold">
+                                                    <span className="fw-semibold text-break">
                                                         {profile.firstName || "-"} {profile.lastName || "-"}
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">NIC Number</span>
-                                                    <span className="fw-semibold">
+                                                    <span className="fw-semibold text-break">
                                                         {profile.nic_number || "-"}
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2">
                                                     <span className="text-muted">Date of Birth</span>
                                                     <span className="fw-semibold">
                                                         {formatDateOfBirth(profile.dateOfBirth)}
@@ -218,27 +218,27 @@ const UserProfile = () => {
 
                                     <div className="col-md-6">
                                         <div className="card border-0 shadow-sm rounded-4 h-100">
-                                            <div className="card-body p-4">
+                                            <div className="card-body p-3 p-sm-4">
                                                 <h5 className="fw-bold mb-4 text-primary">
                                                     <i className="bi bi-shield-check me-2"></i>
                                                     Account Information
                                                 </h5>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">Email</span>
-                                                    <span className="fw-semibold text-break text-end ms-3">
+                                                    <span className="fw-semibold text-break text-sm-end">
                                                         {profile.email || "-"}
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">Phone Number</span>
-                                                    <span className="fw-semibold">
+                                                    <span className="fw-semibold text-break">
                                                         {profile.phoneNumber || "-"}
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">Account Completed</span>
                                                     <span
                                                         className={`badge ${profile.isAccountCompleted
@@ -250,7 +250,7 @@ const UserProfile = () => {
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2 border-bottom">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2 border-bottom">
                                                     <span className="text-muted">Enterprise Member</span>
                                                     <span
                                                         className={`badge ${profile.isEnterpriseMember
@@ -262,7 +262,7 @@ const UserProfile = () => {
                                                     </span>
                                                 </div>
 
-                                                <div className="d-flex justify-content-between py-2">
+                                                <div className="d-flex flex-wrap justify-content-between gap-2 py-2">
                                                     <span className="text-muted">Pending Membership</span>
                                                     <span
                                                         className={`badge ${profile.havePendingMembership

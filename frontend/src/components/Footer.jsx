@@ -9,7 +9,7 @@ function Footer() {
   );
 
   return (
-    <footer className="bg-gray-900 text-gray-400 text-center py-6 border-t border-gray-800">
+    <footer className="bg-gray-900 text-gray-400 text-center py-6 px-3 border-t border-gray-800">
       {!isAdminAuthenticated && (
         <div className="mb-3">
           <button

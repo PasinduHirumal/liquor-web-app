@@ -36,17 +36,14 @@ const OtherProductCard = ({ product, adminOnly = false }) => {
     const displayPrice = hasDiscount ? sellingPrice : markedPrice;
 
     return (
-        <div className="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 mb-4">
+        <div className="col-12 col-sm-6 col-md-4 col-lg-3 col-xxl-2 mb-2">
             <div
-                className="card h-100 shadow-sm border-secondary"
+                className="card h-100 shadow-sm border-secondary product-hover-card"
                 style={{
-                    transition: "transform 0.2s ease-in-out",
                     backgroundColor: "#0b0d17",
                     color: "#fff",
                     border: "1px solid #1c1f2b",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.02)")}
-                onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
             >
                 {adminOnly && (
                     <div
@@ -103,15 +100,18 @@ const OtherProductCard = ({ product, adminOnly = false }) => {
 
                     {product.product_from && (
                         <span
+                            className="text-truncate"
+                            title={product.product_from}
                             style={{
                                 position: "absolute",
                                 top: "10px",
                                 right: "10px",
+                                maxWidth: "calc(100% - 20px)",
                                 backgroundColor: "#ffb703",
                                 color: "#000",
                                 padding: "2px 6px",
                                 borderRadius: "4px",
-                                fontSize: "0.8rem",
+                                fontSize: "0.78rem",
                                 fontWeight: "bold",
                             }}
                         >
@@ -236,7 +236,7 @@ const OtherProductCard = ({ product, adminOnly = false }) => {
                     )}
 
                     <div
-                        className="card-footer mt-auto text-center"
+                        className="card-footer mt-auto px-0 pb-0 pt-2 text-center"
                         style={{ background: "transparent", borderTop: "1px solid #1c1f2b" }}
                     >
                         <button

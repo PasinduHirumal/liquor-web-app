@@ -30,11 +30,12 @@ const ScrollTopButton = () => {
                     shape="circle"
                     icon={<UpOutlined />}
                     size="large"
+                    aria-label="Scroll to top"
                     onClick={scrollToTop}
                     style={{
                         position: "fixed",
-                        bottom: 30,
-                        right: 30,
+                        bottom: 20,
+                        right: 20,
                         zIndex: 1000,
                         boxShadow: "0 2px 6px rgba(0,0,0,0.3)",
                     }}

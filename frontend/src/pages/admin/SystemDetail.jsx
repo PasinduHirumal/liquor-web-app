@@ -215,13 +215,13 @@ const SystemDetail = () => {
         <div className="container-fluid pt-3 bg-white">
             <Card
                 title={
-                    <Row justify="space-between" align="middle">
+                    <Row gutter={[12, 12]} justify="space-between" align="middle">
                         <Col>
                             <Title level={4} style={{ margin: 0 }}>System Configuration</Title>
                             <Text type="secondary">All warehouse system settings</Text>
                         </Col>
                         <Col>
-                            <Space>
+                            <Space wrap>
                                 <Button
                                     type="primary"
                                     icon={<PlusOutlined />}
@@ -264,12 +264,13 @@ const SystemDetail = () => {
                 }
                 open={showStaffModal}
                 onCancel={() => setShowStaffModal(false)}
+                zIndex={1400}
                 footer={[
                     <Button key="close" onClick={() => setShowStaffModal(false)}>
                         Close
                     </Button>
                 ]}
-                width={800}
+                width="min(800px, 95vw)"
             >
                 {selectedStaff && (
                     <div>
@@ -277,7 +278,7 @@ const SystemDetail = () => {
                             bordered
                             size="small"
                             style={{ marginBottom: 16 }}
-                            column={2}
+                            column={{ xs: 1, sm: 2 }}
                         >
                             <Descriptions.Item label="Total Count">
                                 {staffModalType === 'admins' ? selectedStaff.admin_count : selectedStaff.drivers_count}
@@ -293,6 +294,7 @@ const SystemDetail = () => {
                             pagination={false}
                             size="small"
                             rowKey="id"
+                            scroll={{ x: 'max-content' }}
                             locale={{
                                 emptyText: `No ${staffModalType} found`
                             }}

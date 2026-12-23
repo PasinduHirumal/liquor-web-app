@@ -53,8 +53,10 @@ const BrandLink = styled(NavLink)({
   textDecoration: "none",
   display: "flex",
   alignItems: "center",
-  fontSize: "1.3rem",
+  fontSize: "clamp(1.08rem, 3vw, 1.3rem)",
   fontWeight: "bold",
+  whiteSpace: "nowrap",
+  flexShrink: 0,
 });
 
 export default function UserNavbar() {
@@ -138,12 +140,13 @@ export default function UserNavbar() {
 
           {isMobile ? (
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-              <StyledSearchButton onClick={() => setSearchModalOpen(true)}>
+              <StyledSearchButton aria-label="Search products" onClick={() => setSearchModalOpen(true)}>
                 <SearchIcon />
               </StyledSearchButton>
 
               <IconButton
                 color="inherit"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 sx={{ position: "relative", width: 40, height: 40 }}
               >
@@ -159,7 +162,7 @@ export default function UserNavbar() {
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
               {renderLinks()}
 
-              <StyledSearchButton onClick={() => setSearchModalOpen(true)}>
+              <StyledSearchButton aria-label="Search products" onClick={() => setSearchModalOpen(true)}>
                 <SearchIcon />
               </StyledSearchButton>
 

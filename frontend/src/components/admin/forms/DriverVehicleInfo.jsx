@@ -81,8 +81,8 @@ function DriverVehicleInfo() {
     }
 
     return (
-        <div className="p-4 px-5 bg-white">
-            <Row className="align-items-center mb-4">
+        <div className="p-3 p-md-4 px-md-5 bg-white">
+            <Row className="align-items-center g-2 mb-4">
                 <Col xs="auto">
                     <Button variant="outline-secondary" onClick={() => navigate(-1)}>
                         ← Back
@@ -94,7 +94,7 @@ function DriverVehicleInfo() {
             </Row>
 
             <Form onSubmit={handleSubmit}>
-                <Row className="mb-3">
+                <Row className="mb-3 gy-3">
                     <Col md={6}>
                         <Form.Group controlId="vehicleType">
                             <Form.Label>
@@ -133,7 +133,7 @@ function DriverVehicleInfo() {
                     </Col>
                 </Row>
 
-                <Row className="mb-3">
+                <Row className="mb-3 gy-3">
                     <Col md={6}>
                         <Form.Group controlId="vehicleNumber">
                             <Form.Label>
@@ -163,7 +163,7 @@ function DriverVehicleInfo() {
                     </Col>
                 </Row>
 
-                <Row className="mb-3">
+                <Row className="mb-3 gy-3">
                     <Col md={6}>
                         <Form.Group controlId="vehicleYear">
                             <Form.Label>Vehicle Year</Form.Label>

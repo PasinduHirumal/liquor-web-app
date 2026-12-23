@@ -74,7 +74,8 @@ const DriverPaymentHistoryModal = ({ visible, onClose, driver }) => {
       open={visible}
       onCancel={onClose}
       maskClosable={false}
-      width={800}
+      zIndex={1400}
+      width="min(800px, 95vw)"
       footer={[
         <Button key="close" onClick={onClose}>
           Close

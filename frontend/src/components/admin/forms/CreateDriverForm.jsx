@@ -48,10 +48,11 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
         <Modal
             title="Create New Driver"
             open={visible}
+            zIndex={1400}
             onCancel={onClose}
             onOk={() => form.submit()}
             okText="Create"
-            width={700}
+            width="min(700px, 95vw)"
             confirmLoading={loading}
         >
             <Form
@@ -60,12 +61,12 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
                 onFinish={handleCreateDriver}
             >
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="firstName" label="First Name" rules={[{ required: true }]}>
                             <Input />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="lastName" label="Last Name" rules={[{ required: true }]}>
                             <Input />
                         </Form.Item>
@@ -73,12 +74,12 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
                 </Row>
 
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email' }]}>
                             <Input />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="phone" label="Phone" rules={[{ required: true }]}>
                             <Input placeholder="+947********" />
                         </Form.Item>
@@ -86,12 +87,12 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
                 </Row>
 
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="nic_number" label="NIC Number" rules={[{ required: true }]}>
                             <Input />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="license_number" label="License Number" rules={[{ required: true }]}>
                             <Input />
                         </Form.Item>
@@ -99,12 +100,12 @@ const CreateDriverModal = ({ visible, onClose, onSuccess }) => {
                 </Row>
 
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="dateOfBirth" label="Date of Birth" rules={[{ required: true }]}>
                             <DatePicker style={{ width: '100%' }} />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item name="where_house_id" label="Assigned Warehouse" rules={[{ required: true }]}>
                             {warehouseLoading ? (
                                 <Spin size="small" />

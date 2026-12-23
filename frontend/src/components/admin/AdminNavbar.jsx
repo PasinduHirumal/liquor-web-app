@@ -28,7 +28,7 @@ const StyledNavLink = ({ to, children, onClick, className = "" }) => (
         onClick={onClick}
         style={{ textDecoration: "none" }}
         className={({ isActive }) =>
-            `px-3 py-2 rounded transition font-medium text-white ${isActive ? "bg-[#490101] font-bold" : "hover:bg-[#5f0404]"
+            `px-3 py-2 rounded transition font-medium text-white whitespace-nowrap ${isActive ? "bg-[#490101] font-bold" : "hover:bg-[#5f0404]"
             } ${className}`
         }
     >
@@ -149,7 +149,7 @@ const AdminNavbar = () => {
                 <NavLink
                     to="/"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center text-lg font-bold text-white"
+                    className="flex items-center text-base sm:text-lg font-bold text-white whitespace-nowrap shrink-0"
                     style={{ textDecoration: "none" }}
                 >
                     <img
@@ -219,7 +219,7 @@ const AdminNavbar = () => {
                             </DropdownMenu>
                         </div>
 
-                        <StyledNavLink to="/order-list">
+                        <StyledNavLink to="/order-list" onClick={() => setMobileMenuOpen(false)}>
                             <Badge
                                 badgeContent={pendingCount}
                                 color="error"
@@ -231,13 +231,13 @@ const AdminNavbar = () => {
 
                         {isSuperAdmin && (
                             <>
-                                <StyledNavLink to="/payments">Payments</StyledNavLink>
-                                <StyledNavLink to="/reports">Reports</StyledNavLink>
-                                <StyledNavLink to="/app-info">App Info</StyledNavLink>
+                                <StyledNavLink to="/payments" onClick={() => setMobileMenuOpen(false)}>Payments</StyledNavLink>
+                                <StyledNavLink to="/reports" onClick={() => setMobileMenuOpen(false)}>Reports</StyledNavLink>
+                                <StyledNavLink to="/app-info" onClick={() => setMobileMenuOpen(false)}>App Info</StyledNavLink>
                             </>
                         )}
 
-                        <StyledNavLink to={`/profile/${user?._id || user?.id}`}>
+                        <StyledNavLink to={`/profile/${user?._id || user?.id}`} onClick={() => setMobileMenuOpen(false)}>
                             Profile
                         </StyledNavLink>
 
@@ -274,9 +274,9 @@ const AdminNavbar = () => {
                 <Slide direction="left" in={mobileMenuOpen} mountOnEnter unmountOnExit>
                     <div
                         ref={mobileMenuRef}
-                        className="fixed right-0 top-[56px] sm:top-[64px] h-[calc(100vh-56px)] sm:h-[calc(100vh-64px)] w-[75vw] max-w-[300px] bg-[#7e0303] z-50 p-4 flex flex-col overflow-y-auto"
+                        className="fixed right-0 top-[56px] sm:top-[64px] h-[calc(100vh-56px)] sm:h-[calc(100vh-64px)] w-[75vw] max-w-[300px] bg-[#7e0303] z-50 p-4 flex flex-col gap-1 overflow-y-auto shadow-xl"
                     >
-                        <StyledNavLink to="/admin">Home</StyledNavLink>
+                        <StyledNavLink to="/admin" onClick={() => setMobileMenuOpen(false)}>Home</StyledNavLink>
 
                         {/* Management Panels */}
                         <List disablePadding>
@@ -380,7 +380,7 @@ const AdminNavbar = () => {
                             </Collapse>
                         </List>
 
-                        <StyledNavLink to="/order-list">
+                        <StyledNavLink to="/order-list" onClick={() => setMobileMenuOpen(false)}>
                             <Badge
                                 badgeContent={pendingCount}
                                 color="error"
@@ -392,13 +392,13 @@ const AdminNavbar = () => {
 
                         {isSuperAdmin && (
                             <>
-                                <StyledNavLink to="/payments">Payments</StyledNavLink>
-                                <StyledNavLink to="/reports">Reports</StyledNavLink>
-                                <StyledNavLink to="/app-info">App Info</StyledNavLink>
+                                <StyledNavLink to="/payments" onClick={() => setMobileMenuOpen(false)}>Payments</StyledNavLink>
+                                <StyledNavLink to="/reports" onClick={() => setMobileMenuOpen(false)}>Reports</StyledNavLink>
+                                <StyledNavLink to="/app-info" onClick={() => setMobileMenuOpen(false)}>App Info</StyledNavLink>
                             </>
                         )}
 
-                        <StyledNavLink to={`/profile/${user?._id || user?.id}`}>
+                        <StyledNavLink to={`/profile/${user?._id || user?.id}`} onClick={() => setMobileMenuOpen(false)}>
                             Profile
                         </StyledNavLink>
 

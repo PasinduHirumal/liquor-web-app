@@ -87,7 +87,8 @@ const DriverEarningHistoryModal = ({ visible, onClose, driver }) => {
             open={visible}
             onCancel={onClose}
             maskClosable={false}
-            width={900}
+            zIndex={1400}
+            width="min(900px, 95vw)"
             footer={[
                 <Button key="close" onClick={onClose}>
                     Close

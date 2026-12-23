@@ -56,17 +56,17 @@ const OtherProduct = () => {
   }
 
   return (
-    <div className="container-fluid py-4 bg-black">
-      <div className="d-flex justify-content-between align-items-center mb-3">
+    <div className="container-fluid px-3 px-md-4 py-4 bg-black">
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
         <h2 className="mb-0 text-white">Grocery Items</h2>
         {products.length > 6 && (
-          <button className="btn btn-outline-light" onClick={handleViewAll}>
+          <button className="btn btn-outline-light btn-sm btn-md-normal" onClick={handleViewAll}>
             View All
           </button>
         )}
       </div>
 
-      <div className="row g-4">
+      <div className="row g-3 g-md-4">
         {products.length > 0 ? (
           products.map((product) => (
             <OtherProductCard key={product.product_id} product={product} />

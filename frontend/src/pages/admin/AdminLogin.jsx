@@ -66,7 +66,7 @@ const AdminLogin = () => {
     };
 
     return (
-        <div className="card p-4 shadow login-card">
+        <div className="card p-3 p-sm-4 shadow login-card">
             <h3 className="mb-4 text-center text-primary">🔐 Admin Login</h3>
 
             {/* Method Switch */}
@@ -174,7 +174,7 @@ const AdminLogin = () => {
                     </div>
 
                     {/* Error Alert with Forgot Password */}
-                    <div className="mt-2 d-flex justify-content-between align-items-center">
+                    <div className="mt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <span className="text-secondary">Forgot password?</span>
                         <button
                             type="button"

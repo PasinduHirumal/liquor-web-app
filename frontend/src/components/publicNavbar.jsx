@@ -9,6 +9,7 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme, styled } from "@mui/material/styles";
 import Slide from "@mui/material/Slide";
 import Fade from "@mui/material/Fade";
+import Backdrop from "@mui/material/Backdrop";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -44,6 +45,7 @@ const StyledNavLink = styled(NavLink)(({ theme }) => ({
   display: "inline-flex",
   alignItems: "center",
   fontWeight: 500,
+  whiteSpace: "nowrap",
   "&.active": {
     backgroundColor: "#490101",
     fontWeight: 700,
@@ -64,6 +66,7 @@ const DownloadButton = styled(Button)({
   color: "#fff",
   textTransform: "none",
   fontWeight: 500,
+  whiteSpace: "nowrap",
   "&:hover": {
     backgroundColor: "#5f0404",
   },
@@ -74,14 +77,16 @@ const BrandLink = styled(NavLink)({
   color: "#fff",
   display: "flex",
   alignItems: "center",
-  fontSize: "1.3rem",
+  fontSize: "clamp(1.08rem, 3vw, 1.3rem)",
   fontWeight: "bold",
+  whiteSpace: "nowrap",
+  flexShrink: 0,
 });
 
 export default function PublicNavbar() {
   const navigate = useNavigate();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery("(max-width:1050px)");
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchModalOpen, setSearchModalOpen] = useState(false);
@@ -157,12 +162,13 @@ export default function PublicNavbar() {
 
           {isMobile ? (
             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-              <StyledSearchButton onClick={() => setSearchModalOpen(true)}>
+              <StyledSearchButton aria-label="Search products" onClick={() => setSearchModalOpen(true)}>
                 <SearchIcon />
               </StyledSearchButton>
 
               <IconButton
                 color="inherit"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 sx={{ position: "relative", width: 40, height: 40 }}
               >
@@ -227,7 +233,7 @@ export default function PublicNavbar() {
                 </MenuItem>
               </Menu>
 
-              <StyledSearchButton onClick={() => setSearchModalOpen(true)}>
+              <StyledSearchButton aria-label="Search products" onClick={() => setSearchModalOpen(true)}>
                 <SearchIcon />
               </StyledSearchButton>
 
@@ -235,7 +241,7 @@ export default function PublicNavbar() {
                 variant="contained"
                 startIcon={<FaWhatsapp />}
                 onClick={() => navigateToWhatsApp()}
-                sx={whatsappButtonSx}
+                sx={{ ...whatsappButtonSx, whiteSpace: "nowrap" }}
               >
                 WhatsApp
               </Button>
@@ -244,7 +250,7 @@ export default function PublicNavbar() {
                 variant="contained"
                 startIcon={<LoginIcon />}
                 onClick={() => navigate("/login")}
-                sx={loginButtonSx}
+                sx={{ ...loginButtonSx, whiteSpace: "nowrap" }}
               >
                 Login
               </Button>
@@ -253,24 +259,36 @@ export default function PublicNavbar() {
         </Toolbar>
 
         {isMobile && (
-          <Slide direction="left" in={mobileMenuOpen} mountOnEnter unmountOnExit>
-            <Box
+          <>
+            <Backdrop
+              open={mobileMenuOpen}
+              onClick={closeMobileMenu}
               sx={{
-                position: "fixed",
+                zIndex: theme.zIndex.drawer,
+                backgroundColor: "rgba(0,0,0,0.35)",
                 top: { xs: 56, sm: 64 },
-                right: 0,
-                width: "78vw",
-                maxWidth: 320,
-                height: { xs: "calc(100vh - 56px)", sm: "calc(100vh - 64px)" },
-                bgcolor: "#7e0303",
-                zIndex: theme.zIndex.drawer + 1,
-                p: 3,
-                display: "flex",
-                flexDirection: "column",
-                gap: 1.5,
-                boxShadow: "-8px 0 24px rgba(0,0,0,0.25)",
               }}
-            >
+            />
+
+            <Slide direction="left" in={mobileMenuOpen} mountOnEnter unmountOnExit>
+              <Box
+                sx={{
+                  position: "fixed",
+                  top: { xs: 56, sm: 64 },
+                  right: 0,
+                  width: "78vw",
+                  maxWidth: 320,
+                  height: { xs: "calc(100vh - 56px)", sm: "calc(100vh - 64px)" },
+                  bgcolor: "#7e0303",
+                  zIndex: theme.zIndex.drawer + 1,
+                  p: 3,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 1.5,
+                  overflowY: "auto",
+                  boxShadow: "-8px 0 24px rgba(0,0,0,0.25)",
+                }}
+              >
               {navLinks(true)}
 
               {/* Download Apps Section for Mobile */}
@@ -345,8 +363,9 @@ export default function PublicNavbar() {
               >
                 Login
               </Button>
-            </Box>
-          </Slide>
+              </Box>
+            </Slide>
+          </>
         )}
       </AppBar>
 

@@ -70,8 +70,8 @@ function ResetPassword() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-50 px-4">
-            <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+        <div className="flex items-center justify-center min-h-screen bg-gray-50 px-3 sm:px-4 py-6">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-5 sm:p-8">
                 <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
                     Reset Password
                 </h2>
@@ -112,7 +112,7 @@ function ResetPassword() {
                 {step === 2 && (
                     <form onSubmit={handleResetPassword} className="space-y-4">
                         <div className="mb-4">
-                            <p className="text-gray-800 font-medium text-center">
+                            <p className="text-gray-800 font-medium text-center break-all">
                                 <span className="font-semibold">Email Address:</span> {email}
                             </p>
 
@@ -153,23 +153,27 @@ function ResetPassword() {
                         )}
 
                         {/* Password field with toggle */}
-                        <div className="relative">
+                        <div>
                             <label className="block text-gray-600 font-medium mb-1">
                                 New Password
                             </label>
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                className="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 pr-10"
-                                placeholder="Enter new password"
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
-                                required
-                            />
-                            <div
-                                className="absolute inset-y-12 right-3 flex items-center cursor-pointer text-gray-500"
-                                onClick={() => setShowPassword(!showPassword)}
-                            >
-                                {showPassword ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    className="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-indigo-500 pr-10"
+                                    placeholder="Enter new password"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    className="absolute inset-y-0 right-3 flex items-center cursor-pointer text-gray-500 bg-transparent border-0"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+                                </button>
                             </div>
                         </div>
 

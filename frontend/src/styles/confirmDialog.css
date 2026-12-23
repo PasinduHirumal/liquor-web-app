@@ -1,5 +1,5 @@
 .swal2-small-popup {
-    width: 320px !important;
+    width: min(320px, 92vw) !important;
     padding: 1.2rem !important;
     border-radius: 0.8rem !important;
 }

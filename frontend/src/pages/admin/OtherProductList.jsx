@@ -122,8 +122,8 @@ const OtherProductList = () => {
     };
 
     return (
-        <div className="container-fluid py-4" style={{ backgroundColor: "#010524ff" }}>
-            <div className="d-flex justify-content-between align-items-center mb-3">
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#010524ff" }}>
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <h2 className="mb-0 text-white">Manage Grocery Items</h2>
                 <Button variant="primary" onClick={() => setShowCreateModal(true)}>
                     Create Product
@@ -213,7 +213,7 @@ const OtherProductList = () => {
             ) : error ? (
                 <div className="alert alert-danger">{error}</div>
             ) : products.length > 0 ? (
-                <div className="row g-4">
+                <div className="row g-3 g-md-4">
                     {products.map((product) => (
                         <OtherProductCard key={product.product_id} product={product} adminOnly={true} />
                     ))}

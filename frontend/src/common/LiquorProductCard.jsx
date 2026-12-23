@@ -35,17 +35,14 @@ const LiquorProductCard = ({ product, adminOnly = false }) => {
       : Number(product.marked_price || product.price || 0);
 
   return (
-    <div className="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 mb-4">
+    <div className="col-12 col-sm-6 col-md-4 col-lg-3 col-xxl-2 mb-2">
       <div
-        className="card h-100 shadow-sm border-secondary"
+        className="card h-100 shadow-sm border-secondary product-hover-card"
         style={{
-          transition: "transform 0.2s ease-in-out",
           backgroundColor: "#0b0d17",
           color: "#fff",
           border: "1px solid #1c1f2b",
         }}
-        onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.02)")}
-        onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
       >
         {adminOnly && (
           <div
@@ -176,22 +173,28 @@ const LiquorProductCard = ({ product, adminOnly = false }) => {
             )}
           </div>
 
-          <div className="d-flex justify-content-between align-items-center mb-2">
-            <small
-              style={{
-                color: Number(product.stock_quantity) > 0 ? "#22c55e" : "#ef4444",
-                fontWeight: "bold",
-              }}
-            >
-              {Number(product.stock_quantity) > 0
-                ? `${product.stock_quantity} in stock`
-                : "Out of stock"}
-            </small>
+          {(adminOnly || product.volume) && (
+            <div className="d-flex justify-content-between align-items-center gap-2 mb-2">
+              {adminOnly && (
+                <small
+                  style={{
+                    color: Number(product.stock_quantity) > 0 ? "#22c55e" : "#ef4444",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {Number(product.stock_quantity) > 0
+                    ? `${product.stock_quantity} in stock`
+                    : "Out of stock"}
+                </small>
+              )}
 
-            <small style={{ color: "#9ca3af" }}>
-              {product.volume ? `${product.volume}ml` : ""}
-            </small>
-          </div>
+              {product.volume && (
+                <small style={{ color: "#9ca3af" }}>
+                  {product.volume}ml
+                </small>
+              )}
+            </div>
+          )}
 
           {adminOnly && (
             <div className="mb-2">
@@ -212,7 +215,7 @@ const LiquorProductCard = ({ product, adminOnly = false }) => {
           )}
 
           <div
-            className="card-footer mt-auto text-center"
+            className="card-footer mt-auto px-0 pb-0 pt-2 text-center"
             style={{ background: "transparent", borderTop: "1px solid #1c1f2b" }}
           >
             <button

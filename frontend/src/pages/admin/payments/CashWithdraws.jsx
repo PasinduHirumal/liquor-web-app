@@ -75,9 +75,9 @@ function CashWithdraws() {
     ];
 
     return (
-        <div style={{ padding: "0 24px 24px 24px" }} className="bg-white">
-            <div className="flex justify-between items-center mb-6">
-                <Title level={3}>Cash Withdraws</Title>
+        <div className="bg-white px-3 px-sm-4 pb-4">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
+                <Title level={3} className="!mb-0">Cash Withdraws</Title>
                 <Button
                     type="primary"
                     icon={<DollarOutlined />}

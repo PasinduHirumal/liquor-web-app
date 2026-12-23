@@ -253,29 +253,31 @@ const DriverReport = () => {
     ];
 
     return (
-        <div style={{ padding: "20px" }}>
-            <Row justify="space-between" align="middle" style={{ marginBottom: 20 }}>
+        <div className="p-3 sm:p-5">
+            <Row gutter={[12, 12]} justify="space-between" align="middle" style={{ marginBottom: 20 }}>
                 <Col>
-                    <Title level={2} style={{ color: "#fff", marginBottom: 0 }}>
+                    <Title level={2} className="!text-xl sm:!text-2xl" style={{ color: "#fff", marginBottom: 0 }}>
                         <CarOutlined /> Driver Report
                     </Title>
                 </Col>
                 <Col>
-                    <Button
-                        type="primary"
-                        icon={<ReloadOutlined />}
-                        onClick={fetchReport}
-                        style={{ marginRight: 8 }}  >
-                        Refresh
-                    </Button>
-                    <Button
-                        type="default"
-                        icon={<FilePdfOutlined />}
-                        loading={downloading}
-                        onClick={downloadPDF}
-                    >
-                        Download PDF
-                    </Button>
+                    <Space wrap>
+                        <Button
+                            type="primary"
+                            icon={<ReloadOutlined />}
+                            onClick={fetchReport}
+                        >
+                            Refresh
+                        </Button>
+                        <Button
+                            type="default"
+                            icon={<FilePdfOutlined />}
+                            loading={downloading}
+                            onClick={downloadPDF}
+                        >
+                            Download PDF
+                        </Button>
+                    </Space>
                 </Col>
             </Row>
 
@@ -283,12 +285,12 @@ const DriverReport = () => {
             <Card style={{ marginBottom: 20 }}>
                 <Space direction="vertical" size="middle" style={{ width: "100%" }}>
                     <Row justify="space-between" align="middle">
-                        <Col>
+                        <Col className="flex flex-wrap items-center gap-2">
                             <Text strong>Filter Drivers:</Text>
                             <Select
                                 value={filterStatus}
                                 onChange={setFilterStatus}
-                                style={{ width: 120, marginLeft: 10 }}
+                                style={{ minWidth: 140 }}
                             >
                                 <Option value="all">All Drivers</Option>
                                 <Option value="active">Active Only</Option>
@@ -346,18 +348,19 @@ const DriverReport = () => {
                 open={modalVisible}
                 onCancel={() => setModalVisible(false)}
                 footer={null}
-                width={700}
-                style={{ top: 70 }}
+                width="min(700px, 95vw)"
+                style={{ top: 24 }}
+                zIndex={1400}
             >
                 {selectedDriver && (
                     <div>
                         <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
                             <Col span={24}>
-                                <Space size="large">
+                                <Space size="middle" wrap>
                                     <Avatar size={64} icon={<UserOutlined />} />
                                     <div>
                                         <Title level={4}>{selectedDriver.full_name}</Title>
-                                        <Space>
+                                        <Space wrap>
                                             {getStatusTag(selectedDriver)}
                                             {selectedDriver.isDocumentVerified && (
                                                 <Tag color="green" icon={<CheckCircleOutlined />}>

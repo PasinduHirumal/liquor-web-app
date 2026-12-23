@@ -307,7 +307,7 @@ const OtherProductEditForm = () => {
                             </Col>
                         </Row>
 
-                        <div className="d-flex justify-content-end gap-3 mt-4">
+                        <div className="d-flex flex-wrap justify-content-end gap-3 mt-4">
                             <Button
                                 variant="outline-secondary"
                                 onClick={() => navigate(-1)}

@@ -211,6 +211,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
         <Modal
             title="Create Warehouse"
             open={show}
+            zIndex={1400}
             onCancel={handleCancel}
             maskClosable={false}
             afterClose={() => {
@@ -231,8 +232,8 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                     Create
                 </Button>,
             ]}
-            width={900}
-            bodyStyle={{ maxHeight: '70vh', overflowY: 'auto', padding: '24px' }}
+            width="min(900px, 95vw)"
+            bodyStyle={{ maxHeight: '75vh', overflowY: 'auto', padding: '16px' }}
         >
             <Form
                 form={form}
@@ -241,7 +242,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
             >
                 {/* Warehouse Name and Delivery Charge */}
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name="where_house_name"
                             label="Warehouse Name"
@@ -250,7 +251,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                             <Input placeholder="Warehouse 1" />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name="delivery_charge_for_1KM"
                             label="Delivery Charge (per 1KM)"
@@ -281,7 +282,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                         <Form.Item label="Pick Location on Map">
                             <div
                                 style={{
-                                    height: '400px',
+                                    height: 'clamp(240px, 40vh, 400px)',
                                     width: '100%',
                                     borderRadius: '8px',
                                     overflow: 'hidden',
@@ -376,7 +377,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
 
                 {/* Latitude / Longitude */}
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name={['where_house_location', 'lat']}
                             label="Latitude"
@@ -398,7 +399,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                             />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name={['where_house_location', 'lng']}
                             label="Longitude"
@@ -424,7 +425,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
 
                 {/* Service Charge and Tax */}
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name="service_charge"
                             label="Service Charge (%)"
@@ -449,7 +450,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                             />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={24} sm={12}>
                         <Form.Item
                             name="tax_charge"
                             label="Tax Charge (%)"
@@ -478,7 +479,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
 
                 {/* Status Switches */}
                 <Row gutter={16}>
-                    <Col span={12}>
+                    <Col xs={12} sm={12}>
                         <Form.Item
                             name="isActive"
                             label="System Status"
@@ -487,7 +488,7 @@ const CreateSystemModal = ({ show, onHide, onCreateSuccess }) => {
                             <Switch checkedChildren="Active" unCheckedChildren="Inactive" />
                         </Form.Item>
                     </Col>
-                    <Col span={12}>
+                    <Col xs={12} sm={12}>
                         <Form.Item
                             name="isLiquorActive"
                             label="Liquor Status"

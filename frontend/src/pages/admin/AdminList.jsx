@@ -180,7 +180,7 @@ const AdminUserList = () => {
   ];
 
   return (
-    <div className="w-full p-4 bg-white shadow-sm">
+    <div className="w-full p-3 sm:p-4 bg-white shadow-sm">
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
           {/* Left side - Title */}
@@ -192,10 +192,10 @@ const AdminUserList = () => {
           </Title>
 
           {/* Right side - Filters */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <Select
               placeholder="Filter by Active Status"
-              style={{ width: 200 }}
+              className="w-full sm:w-[200px]"
               value={filter.isActive || undefined}
               onChange={(value) => handleFilterChange('isActive', value)}
               allowClear
@@ -206,7 +206,7 @@ const AdminUserList = () => {
 
             <Select
               placeholder="Filter by Admin Accepted"
-              style={{ width: 200 }}
+              className="w-full sm:w-[200px]"
               value={filter.isAdminAccepted || undefined}
               onChange={(value) => handleFilterChange('isAdminAccepted', value)}
               allowClear
@@ -251,7 +251,7 @@ const AdminUserList = () => {
           dataSource={admins}
           columns={columns}
           pagination={{ pageSize: 10 }}
-          scroll={{ y: 400 }}
+          scroll={{ x: 'max-content', y: 400 }}
           bordered
           className="shadow-sm rounded-md"
         />

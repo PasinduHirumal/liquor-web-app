@@ -124,15 +124,15 @@ const DriverProfileInfo = () => {
     }
 
     return (
-        <div className="p-6 bg-white">
-            <div className="flex items-center mb-6">
+        <div className="p-3 sm:p-6 bg-white">
+            <div className="flex flex-wrap items-center gap-3 mb-6">
                 <button
                     onClick={() => navigate(-1)}
-                    className="flex items-center text-gray-700 hover:text-gray-900 mr-4 border border-gray-300 px-3 py-1 rounded hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400"
+                    className="flex items-center text-gray-700 hover:text-gray-900 border border-gray-300 px-3 py-1 rounded hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-400"
                 >
                     <ArrowLeft className="mr-1" /> Back
                 </button>
-                <h2 className="text-2xl font-bold text-gray-800">Driver Profile Management</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-800 m-0">Driver Profile Management</h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">

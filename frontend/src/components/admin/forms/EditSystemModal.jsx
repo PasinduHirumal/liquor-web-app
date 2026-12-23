@@ -258,6 +258,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
         <Modal
             title={`Edit Warehouse: ${currentRecord?.where_house_name || ''}`}
             open={show} // Changed from visible to open (Ant Design v5)
+            zIndex={1400}
             onCancel={() => !loading && onHide()}
             footer={[
                 <Button key="back" onClick={() => onHide()} disabled={loading}>
@@ -272,10 +273,10 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                     Save Changes
                 </Button>,
             ]}
-            width={900}
+            width="min(900px, 95vw)"
             maskClosable={false}
             destroyOnClose
-            bodyStyle={{ maxHeight: '70vh', overflowY: 'auto', padding: '24px' }}
+            bodyStyle={{ maxHeight: '75vh', overflowY: 'auto', padding: '16px' }}
         >
             {initialLoading ? (
                 <div style={{ textAlign: "center", padding: "2rem 0" }}>
@@ -297,7 +298,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                     </Row>
 
                     <Row gutter={16}>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name="where_house_name"
                                 label="Warehouse Name"
@@ -306,7 +307,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                                 <Input placeholder="Warehouse Name" />
                             </Form.Item>
                         </Col>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name="delivery_charge_for_1KM"
                                 label="Delivery Charge (per 1KM)"
@@ -343,7 +344,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                                 <div
                                     key={mapKey}
                                     style={{
-                                        height: '400px',
+                                        height: 'clamp(240px, 40vh, 400px)',
                                         width: '100%',
                                         borderRadius: '8px',
                                         overflow: 'hidden',
@@ -406,7 +407,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                     </Row>
 
                     <Row gutter={16}>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name={["where_house_location", "lat"]}
                                 label="Latitude"
@@ -427,7 +428,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                                 />
                             </Form.Item>
                         </Col>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name={["where_house_location", "lng"]}
                                 label="Longitude"
@@ -451,7 +452,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                     </Row>
 
                     <Row gutter={16}>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name="service_charge"
                                 label="Service Charge (%)"
@@ -476,7 +477,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                                 />
                             </Form.Item>
                         </Col>
-                        <Col span={12}>
+                        <Col xs={24} sm={12}>
                             <Form.Item
                                 name="tax_charge"
                                 label="Tax Charge (%)"
@@ -504,7 +505,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                     </Row>
 
                     <Row gutter={16}>
-                        <Col span={12}>
+                        <Col xs={12} sm={12}>
                             <Form.Item
                                 name="isActive"
                                 label="System Status"
@@ -516,7 +517,7 @@ const EditSystemModal = ({ show, onHide, companyDetailId, onUpdateSuccess }) => 
                                 />
                             </Form.Item>
                         </Col>
-                        <Col span={12}>
+                        <Col xs={12} sm={12}>
                             <Form.Item
                                 name="isLiquorActive"
                                 label="Liquor Status"

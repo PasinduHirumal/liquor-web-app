@@ -58,7 +58,7 @@
 
 .flavour-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)) !important;
     gap: 12px 20px !important;
     padding: 16px !important;
 }
@@ -71,6 +71,7 @@
     line-height: 1.4 !important;
     color: #444 !important;
     transition: background 0.2s !important;
+    overflow-wrap: anywhere !important;
 }
 
 .flavour-grid div:hover {

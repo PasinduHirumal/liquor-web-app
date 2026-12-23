@@ -319,7 +319,7 @@ const LiquorEditForm = () => {
     }
 
     return (
-        <div className="py-5 bg-white px-md-5 px-4" style={{ paddingLeft: "40px", paddingRight: "40px" }}>
+        <div className="py-4 bg-white px-3 px-md-5">
             <Card className="shadow-sm">
                 <Card.Header className="bg-primary text-white">
                     <h2 className="mb-0">Edit Liquor Product</h2>
@@ -376,7 +376,7 @@ const LiquorEditForm = () => {
                             </Col>
                         </Row>
 
-                        <div className="d-flex justify-content-end gap-2 mt-4">
+                        <div className="d-flex flex-wrap justify-content-end gap-2 mt-4">
                             <Button
                                 variant="outline-secondary"
                                 onClick={() => navigate(-1)}

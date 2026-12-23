@@ -10,7 +10,7 @@ const UserFilter = ({ filter, onFilterChange, onClearFilters }) => {
         <div
             style={{
                 background: '#fafafa',
-                padding: '16px 24px',
+                padding: '16px',
                 borderRadius: '8px',
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
                 marginBottom: '24px',
@@ -18,7 +18,7 @@ const UserFilter = ({ filter, onFilterChange, onClearFilters }) => {
                 justifyContent: 'center',
             }}
         >
-            <Space wrap size="large">
+            <Space wrap size="middle" style={{ width: '100%', justifyContent: 'center' }}>
                 <Select
                     name="isActive"
                     value={filter.isActive !== '' ? filter.isActive : null}
@@ -27,7 +27,8 @@ const UserFilter = ({ filter, onFilterChange, onClearFilters }) => {
                         onFilterChange({ target: { name: 'isActive', value } })
                     }
                     placeholder="Filter by Active Status"
-                    style={{ width: 220 }}
+                    className="w-full sm:w-[220px]"
+                    style={{ minWidth: 200 }}
                     allowClear
                     dropdownClassName="highlight-dropdown"
                     status={filter.isActive !== '' ? 'success' : undefined}
@@ -44,7 +45,8 @@ const UserFilter = ({ filter, onFilterChange, onClearFilters }) => {
                         onFilterChange({ target: { name: 'isAccountCompleted', value } })
                     }
                     placeholder="Filter by Account Completed"
-                    style={{ width: 250 }}
+                    className="w-full sm:w-[250px]"
+                    style={{ minWidth: 200 }}
                     allowClear
                     dropdownClassName="highlight-dropdown"
                     status={filter.isAccountCompleted ? 'success' : ''}

@@ -47,41 +47,43 @@ const ShopByCategory = () => {
     }
 
     return (
-        <section className="w-full bg-black py-3">
-            <h2 className="text-center text-white font-bold text-2xl md:text-3xl mb-6">
+        <section className="w-full bg-black py-4">
+            <h2 className="text-center text-white font-bold text-xl sm:text-2xl md:text-3xl mb-4 sm:mb-6 px-3">
                 SHOP BY CATEGORY
             </h2>
 
-            <div className="flex overflow-x-auto space-x-4 px-4 scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent">
-                {categories.length > 0 ? (
-                    categories.map((cat) => (
-                        <div
-                            key={cat.category_id}
-                            className="flex-shrink-0 w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 max-w-32 max-h-32"
-                        >
+            <div className="overflow-x-auto px-3 sm:px-4 scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent">
+                <div className="flex gap-3 sm:gap-4 w-max min-w-full justify-center">
+                    {categories.length > 0 ? (
+                        categories.map((cat) => (
                             <div
-                                className="relative rounded-lg shadow-md overflow-hidden w-full h-full flex items-center justify-center bg-center bg-contain bg-no-repeat"
-                                style={{ backgroundImage: `url(${cat.icon})` }}
+                                key={cat.category_id}
+                                className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32"
                             >
-                                {/* Overlay */}
-                                <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-center px-2">
-                                    <h5 className="text-white text-xs sm:text-sm md:text-base font-semibold mb-2 line-clamp-2">
-                                        {cat.name}
-                                    </h5>
-                                    <Link
-                                        to={`/category/${cat.category_id}`}
-                                        className="bg-white text-black text-[10px] sm:text-xs md:text-sm px-2 py-1 rounded hover:bg-gray-200 transition"
-                                        style={{ textDecoration: "none" }}
-                                    >
-                                        Shop Now
-                                    </Link>
+                                <div
+                                    className="relative rounded-lg shadow-md overflow-hidden w-full h-full flex items-center justify-center bg-center bg-contain bg-no-repeat"
+                                    style={{ backgroundImage: `url(${cat.icon})` }}
+                                >
+                                    {/* Overlay */}
+                                    <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center text-center px-2">
+                                        <h5 className="text-white text-xs sm:text-sm md:text-base font-semibold mb-2 line-clamp-2">
+                                            {cat.name}
+                                        </h5>
+                                        <Link
+                                            to={`/category/${cat.category_id}`}
+                                            className="bg-white text-black text-[10px] sm:text-xs md:text-sm px-2 py-1 rounded hover:bg-gray-200 transition"
+                                            style={{ textDecoration: "none" }}
+                                        >
+                                            Shop Now
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))
-                ) : (
-                    <p className="text-center text-white">No categories found</p>
-                )}
+                        ))
+                    ) : (
+                        <p className="text-center text-white">No categories found</p>
+                    )}
+                </div>
             </div>
         </section>
     );

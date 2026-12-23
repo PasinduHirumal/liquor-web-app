@@ -4,7 +4,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import {
     FaWineBottle, FaBoxOpen, FaCalendarAlt, FaEdit,
-    FaCheckCircle, FaTimesCircle, FaArrowLeft, FaPercentage, FaGlobe
+    FaCheckCircle, FaTimesCircle, FaArrowLeft, FaPercentage, FaGlobe, FaInfoCircle
 } from "react-icons/fa";
 import Chip from "@mui/material/Chip";
 import { styled } from "@mui/system";
@@ -21,21 +21,28 @@ import WhatsAppButton from "../../../common/WhatsAppButton";
 
 const OriginBadge = styled(Chip)(() => ({
     position: "absolute",
-    top: "16px",
-    right: "16px",
+    top: "12px",
+    right: "12px",
+    maxWidth: "calc(100% - 24px)",
+    height: "auto",
     zIndex: 2,
     fontWeight: "bold",
-    fontSize: "0.9rem",
-    color: "black",
+    fontSize: "clamp(0.75rem, 1.6vw, 0.875rem)",
+    color: "#0b2e13",
     backgroundColor: "#1ceb23ff",
     boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
     "& .MuiChip-label": {
-        padding: "0 10px",
+        padding: "5px 10px",
+        whiteSpace: "normal",
+        lineHeight: 1.25,
+        textAlign: "center",
     },
-    "&:hover": {
-        transform: "scale(1.05)",
+    "@media (hover: hover)": {
+        "&:hover": {
+            transform: "scale(1.03)",
+        },
     },
-    transition: "all 0.2s ease",
+    transition: "transform 0.2s ease",
 }));
 
 const LiquorProductDetail = () => {
@@ -95,7 +102,7 @@ const LiquorProductDetail = () => {
     const discountPercentage = product ? getDiscountPercentage() : null;
 
     return (
-        <div className="container-fluid px-4 pb-2 pt-3 bg-white">
+        <div className="container-fluid px-3 px-sm-4 pb-4 pt-3 bg-white">
             {loading ? (
                 <div className="product-detail-loading">
                     <div className="loading-left">
@@ -114,7 +121,7 @@ const LiquorProductDetail = () => {
             ) : product ? (
                 <>
                     {/* Header */}
-                    <div className="product-header d-flex align-items-center gap-4">
+                    <div className="product-header d-flex align-items-center flex-wrap gap-3">
                         <button
                             onClick={() => navigate(-1)}
                             className="btn btn-outline-dark d-flex align-items-center gap-2"
@@ -190,7 +197,7 @@ const LiquorProductDetail = () => {
                                             Rs: {product.marked_price?.toFixed(2)}
                                         </span>
 
-                                        {discountPercentage && (
+                                        {discountPercentage > 0 && (
                                             <span className="badge bg-danger d-flex align-items-center gap-1 px-2 py-1">
                                                 <FaPercentage />
                                                 {discountPercentage}% OFF
@@ -200,30 +207,38 @@ const LiquorProductDetail = () => {
                                 )}
                             </div>
 
-                            {/* Stock */}
-                            <div className="availability-section m-0">
-                                <div className={`stock-status ${product.is_in_stock ? "in-stock" : "out-of-stock"}`}>
-                                    {product.is_in_stock ? (
+                            {/* Stock & Origin */}
+                            {(adminAuth || product.country) && (
+                                <div className="availability-section m-0">
+                                    {adminAuth && (
                                         <>
-                                            <FaCheckCircle className="status-icon" />
-                                            <span>In Stock</span>
-                                        </>
-                                    ) : (
-                                        <>
-                                            <FaTimesCircle className="status-icon" />
-                                            <span>Out of Stock</span>
+                                            <div className={`stock-status ${product.is_in_stock ? "in-stock" : "out-of-stock"}`}>
+                                                {product.is_in_stock ? (
+                                                    <>
+                                                        <FaCheckCircle className="status-icon" />
+                                                        <span>In Stock</span>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <FaTimesCircle className="status-icon" />
+                                                        <span>Out of Stock</span>
+                                                    </>
+                                                )}
+                                            </div>
+                                            <div className="stock-quantity">
+                                                <FaBoxOpen className="quantity-icon" />
+                                                <span>{product.stock_quantity || 0} units available</span>
+                                            </div>
                                         </>
                                     )}
+                                    {product.country && (
+                                        <div className="stock-quantity">
+                                            <FaGlobe className="quantity-icon" />
+                                            <span>{product.country}</span>
+                                        </div>
+                                    )}
                                 </div>
-                                <div className="stock-quantity">
-                                    <FaBoxOpen className="quantity-icon" />
-                                    <span>{product.stock_quantity || 0} units available</span>
-                                </div>
-                                <div className="stock-quantity">
-                                    <FaGlobe className="quantity-icon" />
-                                    <span>{product.country}</span>
-                                </div>
-                            </div>
+                            )}
 
                             {adminAuth &&
                                 <div className="row m-0 g-2">
@@ -290,13 +305,22 @@ const LiquorProductDetail = () => {
                                         {formatDate(product.created_at)}
                                     </span>
                                 </div>
-                                <div className="detail-item">
-                                    <span className="detail-label">Last Updated:</span>
-                                    <span className="detail-value">
-                                        <FaEdit className="edit-icon" />
-                                        {formatDate(product.updated_at)}
-                                    </span>
-                                </div>
+                                {adminAuth ? (
+                                    <div className="detail-item">
+                                        <span className="detail-label">Last Updated:</span>
+                                        <span className="detail-value">
+                                            <FaEdit className="edit-icon" />
+                                            {formatDate(product.updated_at)}
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <div className="detail-item inquiry-notice-item">
+                                        <span className="inquiry-notice-label">
+                                            <FaInfoCircle className="inquiry-notice-icon" aria-hidden="true" />
+                                            <span>Not available this product. Inquire now</span>
+                                        </span>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Action Buttons */}

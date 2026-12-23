@@ -102,11 +102,11 @@ const DriverDetailPage = () => {
     return (
         <div className="p-4 sm:p-6 lg:p-8 bg-gray-50 min-h-screen">
             {/* Header Section */}
-            <div className="bg-white p-6 rounded-2xl shadow-md mb-8 top-0 z-10">
+            <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-md mb-6 sm:mb-8">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
                         <Title level={2} className="mb-0 !text-gray-800">Driver Profile</Title>
-                        <Space size="small">
+                        <Space size="small" wrap>
                             <Tag color={driver.isActive ? "green" : "red"} className="px-3 py-1 text-sm rounded-full">
                                 {driver.isActive ? "Active" : "Inactive"}
                             </Tag>
@@ -317,7 +317,7 @@ const DriverDetailPage = () => {
                                         </Col>
                                         <Col xs={12} sm={8}>
                                             <div className="mb-2 font-medium text-sm">Status</div>
-                                            <Space size="small">
+                                            <Space size="small" wrap>
                                                 <Tag style={{ fontSize: 12 }} color={driver.isOnline ? "green" : "default"}>
                                                     {driver.isOnline ? 'Online' : 'Offline'}
                                                 </Tag>
@@ -649,9 +649,9 @@ const DriverDetailPage = () => {
                 open={showModal}
                 onCancel={handleClose}
                 footer={null}
-                width={700}
+                width="min(700px, 95vw)"
                 centered
-                className='mt-3 pt-5'
+                zIndex={1400}
             >
                 <DriverAccountStatus
                     driverId={driver.id}

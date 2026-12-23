@@ -127,3 +127,22 @@
 .form-footer .btn-primary:hover {
     background-color: #0b5ed7 !important;
 }
+
+@media (max-width: 768px) {
+    .driver-location-delivery-form {
+        padding: 1.25rem 1rem !important;
+    }
+
+    .section-title {
+        font-size: 1.4rem !important;
+        margin-bottom: 1.25rem !important;
+    }
+
+    .form-footer {
+        flex-direction: column !important;
+    }
+
+    .form-footer .btn {
+        width: 100% !important;
+    }
+}

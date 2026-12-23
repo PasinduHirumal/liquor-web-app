@@ -97,11 +97,11 @@ export default function CheckoutSummary() {
     };
 
     return (
-        <div className="container-fluid py-4" style={{ backgroundColor: "#0b0d17", minHeight: "100vh" }}>
+        <div className="container-fluid px-3 px-md-4 py-4" style={{ backgroundColor: "#0b0d17", minHeight: "100vh" }}>
             <div className="row justify-content-center">
                 <div className="col-lg-10">
                     {/* Header */}
-                    <div className="d-flex justify-content-between align-items-center mb-4">
+                    <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                         <h2 className="mb-0" style={{ color: "#fff" }}>Order Summary</h2>
                         <button
                             className="btn btn-outline-light"
@@ -125,8 +125,8 @@ export default function CheckoutSummary() {
                                             className={`p-3 ${index !== items.length - 1 ? "border-bottom" : ""}`}
                                             style={{ borderColor: "#1c1f2b" }}
                                         >
-                                            <div className="row align-items-center">
-                                                <div className="col-3 col-md-2">
+                                            <div className="row align-items-center gy-2">
+                                                <div className="col-3 col-sm-2">
                                                     <img
                                                         src={item.product_image || "/placeholder.png"}
                                                         alt={item.product_name}
@@ -139,16 +139,16 @@ export default function CheckoutSummary() {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className="col-6 col-md-7">
-                                                    <h6 className="mb-1">{item.product_name}</h6>
+                                                <div className="col-9 col-sm-6 col-md-7">
+                                                    <h6 className="mb-1 text-break">{item.product_name}</h6>
                                                     <small className="text-secondary">
                                                         Quantity: {item.quantity}
                                                     </small>
                                                 </div>
-                                                <div className="col-3 col-md-3 text-end">
+                                                <div className="col-12 col-sm-4 col-md-3 text-sm-end">
                                                     <strong>{money(item.total_price)}</strong>
-                                                    <br />
-                                                    <small className="text-secondary">
+                                                    <br className="d-none d-sm-inline" />
+                                                    <small className="text-secondary ms-2 ms-sm-0">
                                                         {money(item.unit_price)} each
                                                     </small>
                                                 </div>

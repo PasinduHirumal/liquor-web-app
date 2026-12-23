@@ -13,7 +13,7 @@ const MainLayout = () => {
     const isUserAuthenticated = useUserAuthStore((state) => state.isAuthenticated);
 
     return (
-        <>
+        <div className="min-h-screen flex flex-col">
             {isAdminAuthenticated ? (
                 <AdminNavbar />
             ) : isUserAuthenticated ? (
@@ -21,13 +21,13 @@ const MainLayout = () => {
             ) : (
                 <PublicNavbar />
             )}
-            <div style={{ paddingTop: "64px" }}>
+            <main className="flex-grow pt-[56px] sm:pt-[64px]">
                 <Suspense fallback={<RouteLoader />}>
                     <Outlet />
                 </Suspense>
-            </div>
+            </main>
             <Footer />
-        </>
+        </div>
     );
 };
 
