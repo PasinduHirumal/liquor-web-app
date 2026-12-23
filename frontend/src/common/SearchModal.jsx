@@ -123,10 +123,11 @@ const SearchModal = ({ open, onClose }) => {
       maskClosable={true}
       keyboard={true}
       zIndex={1400}
-      centered
       style={{
+        top: 16,
         maxWidth: "95vw",
-        margin: "16px auto",
+        margin: "0 auto",
+        paddingBottom: 16,
       }}
       width="min(1100px, 95vw)"
       styles={{
@@ -147,7 +148,7 @@ const SearchModal = ({ open, onClose }) => {
           padding: 0,
           display: "flex",
           flexDirection: "column",
-          maxHeight: "calc(100vh - 130px)"
+          maxHeight: "calc(100vh - 150px)"
         }
       }}
     >
